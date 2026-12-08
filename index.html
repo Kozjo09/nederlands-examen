@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nederlands 5 ADB — Examen Dec 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .tab-btn-active { background-color: #1e3a8a; color: #ffffff; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25); }
+    .tab-btn-inactive { color: #334155; background-color: transparent; }
+    .tab-btn-inactive:hover { background-color: #eff6ff; color: #1e3a8a; }
+    .module-card { scroll-margin-top: 96px; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    mark.search-hl { background-color: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-blue-950">
+
+  <!-- Vaste Navigatiebalk -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Titel + Voortgang -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-900 to-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+              NL
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight tracking-tight">
+                Nederlands 5 ADB — Examen Dec 2026
+              </h1>
+              <div class="flex items-center gap-2 mt-0.5">
+                <div class="w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="globalProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="globalProgressText" class="text-[11px] font-semibold text-slate-500">0/14 modules • 0% toets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Hoofdtabbladen -->
+        <nav class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto" aria-label="Hoofdnavigatie">
+          <button id="nav-summary" onclick="switchTab('summary')" class="tab-btn-active flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+            <span>📚</span><span>Mega Samenvatting</span>
+          </button>
+          <button id="nav-exam" onclick="switchTab('exam')" class="tab-btn-inactive flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+            <span>📝</span><span>Enorme Exametoets</span>
+            <span class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-brand-900" id="navExamCount">86</span>
+          </button>
+          <button id="nav-coach" onclick="switchTab('coach')" class="tab-btn-inactive flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+            <span>🤖</span><span>Gratis AI Studiecoach</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hoofdinhoud -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TABBLAD 1: MEGA SAMENVATTING                              -->
+    <!-- ========================================================= -->
+    <section id="tab-summary" class="block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Linkerzijbalk: Inhoudsopgave + Zoekbalk -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-brand-900 uppercase tracking-wider">Inhoudsopgave</h2>
+            <span id="studiedCounter" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-brand-700">0 / 14</span>
+          </div>
+
+          <!-- Zoekbalk -->
+          <div class="relative mb-3">
+            <input id="summarySearch" type="text" placeholder="Zoek trefwoord (bv. Huydecoper)..."
+              oninput="filterSummary()"
+              class="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button id="clearSearchBtn" onclick="clearSummarySearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm font-bold">&times;</button>
+          </div>
+
+          <!-- Mobiele uitklapknop -->
+          <button onclick="document.getElementById('tocList').classList.toggle('hidden')" class="lg:hidden w-full flex items-center justify-between px-3 py-2 mb-2 text-xs font-semibold bg-slate-100 text-slate-700 rounded-xl">
+            <span>Toon / verberg 14 modules</span>
+            <span>▾</span>
+          </button>
+
+          <!-- Lijst met 14 modules -->
+          <div id="tocList" class="hidden lg:block max-h-[65vh] overflow-y-auto custom-scroll pr-1 space-y-1 text-xs">
+            <!-- Dynamisch gevuld door JS -->
+          </div>
+        </aside>
+
+        <!-- Rechterkolom: De 14 uitgebreide modules -->
+        <div class="lg:col-span-9 space-y-6" id="summaryContent">
+          <div id="noSummaryMatch" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-slate-600 font-medium">Geen modules gevonden voor je zoekopdracht.</p>
+            <button onclick="clearSummarySearch()" class="mt-3 px-4 py-2 bg-brand-600 text-white text-sm font-semibold rounded-xl hover:bg-brand-700">Wis zoekfilter</button>
+          </div>
+          <!-- Modules worden hier gerenderd -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TABBLAD 2: ENORME EXAMETOETS (86 VRAGEN)                  -->
+    <!-- ========================================================= -->
+    <section id="tab-exam" class="hidden">
+      <!-- Bovenste controlebalk & live score -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-extrabold text-brand-900">📝 Enorme Exametoets (Deel 1 & Deel 2)</h2>
+            <p class="text-sm text-slate-500 mt-0.5">86 gevarieerde oefeningen: meerkeuze, waar/niet waar, invul- & spellingvragen, koppelblokken en open vragen met AI-beoordeling.</p>
+          </div>
+          <!-- Live Score -->
+          <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+            <div class="text-center">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Beantwoord</div>
+              <div id="scoreAnswered" class="text-lg font-extrabold text-slate-800">0 / 86</div>
+            </div>
+            <div class="h-8 w-px bg-slate-200"></div>
+            <div class="text-center">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Score</div>
+              <div id="scorePoints" class="text-lg font-extrabold text-emerald-600">0 / 0</div>
+            </div>
+            <div class="h-8 w-px bg-slate-200"></div>
+            <div class="text-center">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Resultaat</div>
+              <div id="scorePercent" class="text-lg font-extrabold text-brand-700">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Acties -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Filter op leerstof</label>
+            <select id="filterModule" onchange="renderExam()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="all">Alles (Deel 1 & Deel 2)</option>
+              <option value="deel1">Enkel Deel 1 (Module 1–9)</option>
+              <option value="deel2">Enkel Deel 2 (Module 10–14)</option>
+              <option value="1">1. Beelden aan het woord</option>
+              <option value="2">2. Filmtaal & productiehuizen</option>
+              <option value="3">3. Teksten met body</option>
+              <option value="4">4. De les spellen</option>
+              <option value="5">5. Goed genoteerd</option>
+              <option value="6">6. Niet vies van advies</option>
+              <option value="7">7. Groter dan/als & Man over woord</option>
+              <option value="8">8. Jacob van Maerlant</option>
+              <option value="9">9. Taalredactie Deel 1</option>
+              <option value="10">10. Argumenteren & Engels</option>
+              <option value="11">11. Invalshoeken tv-reportages</option>
+              <option value="12">12. Middeleeuwse epiek</option>
+              <option value="13">13. Woordenschatevolutie</option>
+              <option value="14">14. Taalredactie Deel 2 & Mythologie</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Filter op vraagtype</label>
+            <select id="filterType" onchange="renderExam()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="all">Alle types</option>
+              <option value="mc">Meerkeuzevragen</option>
+              <option value="tf">Waar / Niet waar</option>
+              <option value="fill">Invul- & Spellingvragen</option>
+              <option value="match">Koppelvragen</option>
+              <option value="open">Open vragen (AI-beoordeling)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-end gap-2">
+            <button onclick="toggleRevealAll()" id="btnRevealAll" class="px-3.5 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition">
+              👁️ Toon alle antwoorden
+            </button>
+            <button onclick="toggleWrongOnly()" id="btnWrongOnly" class="px-3.5 py-2 text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl transition">
+              🎯 Oefen enkel foute vragen
+            </button>
+            <button onclick="shuffleExam()" class="px-3.5 py-2 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-brand-800 border border-blue-200 rounded-xl transition">
+              🔀 Schud volgorde
+            </button>
+            <button onclick="resetExam()" class="px-3.5 py-2 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl transition">
+              ↺ Herstart toets
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lijst met vragen -->
+      <div id="examContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TABBLAD 3: GRATIS AI STUDIECOACH                          -->
+    <!-- ========================================================= -->
+    <section id="tab-coach" class="hidden">
+      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col" style="min-height: 74vh; max-height: 82vh;">
+        <!-- Coach Header -->
+        <div class="bg-gradient-to-r from-brand-900 to-brand-700 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold flex items-center gap-2">🤖 Gratis AI Studiecoach</h2>
+            <p class="text-xs text-blue-100 mt-0.5">Vraag uitleg, vergelijk begrippen, check je spelling of laat je overhoren.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-white backdrop-blur self-start sm:self-auto">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Gratis Ingebouwde AI • Geen API-key nodig • Werkt 100% offline &amp; op Vercel
+          </span>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2">
+          <button onclick="sendQuickPrompt('Wat is het verschil tussen een Karelroman en een Arthurroman?')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-700 transition shadow-sm">
+            Karelroman vs. Arthurroman
+          </button>
+          <button onclick="sendQuickPrompt('Leg de 3 spellingsprincipes uit met voorbeelden')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-700 transition shadow-sm">
+            3 spellingsprincipes
+          </button>
+          <button onclick="sendQuickPrompt('Wie was Balthasar Huydecoper en wat deed hij?')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-700 transition shadow-sm">
+            Balthasar Huydecoper
+          </button>
+          <button onclick="sendQuickPrompt('Overhoor mij op de leerstof!')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 hover:bg-brand-100 transition shadow-sm font-semibold">
+            🎯 Overhoor mij!
+          </button>
+          <button onclick="sendQuickPrompt('Wat betekent een paard van Troje en sisyfusarbeid?')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-700 transition shadow-sm">
+            Griekse mythologie
+          </button>
+          <button onclick="sendQuickPrompt('Check mijn spelling: hij download / groter als / pannenkoek')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-700 transition shadow-sm">
+            Check spelling
+          </button>
+        </div>
+
+        <!-- Chatberichten -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4 bg-slate-50/50">
+          <!-- Welkomstbericht wordt door JS geplaatst -->
+        </div>
+
+        <!-- Invoerbalk -->
+        <form onsubmit="handleChatSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex gap-2">
+          <input id="chatInput" type="text" autocomplete="off"
+            placeholder="Stel een vraag, typ 'overhoor mij', vergelijk 2 begrippen of check je spelling..."
+            class="flex-1 px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition" />
+          <button type="submit" class="px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            Verstuur
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: MEGA SAMENVATTING (14 MODULES - DEEL 1 & DEEL 2)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 1, deel: 1, title: "1. Beelden aan het woord (blz. 10-14)",
+        short: "1. Beelden aan het woord",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4">
+                <h4 class="font-bold text-brand-900 mb-2">Bouwstenen van fictie / kortverhaal</h4>
+                <ul class="space-y-1.5 list-disc pl-4">
+                  <li><strong>Wie:</strong> personages (protagonist/antagonist) + vertelperspectief (ik-verteller, hij/zij-verteller, alwetende verteller).</li>
+                  <li><strong>Wat:</strong> inhoud, titel, terugkerende <em>motieven</em>.</li>
+                  <li><strong>Waarover:</strong> het overkoepelende <em>thema</em> (bv. pech, wraak, macht van het woord).</li>
+                  <li><strong>Wanneer:</strong> tijd, chronologie, <em>verteltijd</em> (hoe lang je leest/kijkt) vs. <em>vertelde tijd</em> (hoeveel tijd in het verhaal verstrijkt), <em>flashback</em>.</li>
+                  <li><strong>Waar:</strong> locatie / ruimte (sfeerscheppend of symbolisch).</li>
+                  <li><strong>Hoe:</strong> verhaalvorm, opbouw, stijl en taalgebruik.</li>
+                  <li><strong>Waarom:</strong> diepere betekenis of boodschap van de maker.</li>
+                </ul>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 mb-2">Kenmerken van het kortverhaal</h4>
+                <ul class="space-y-1.5 list-disc pl-4">
+                  <li><strong>Beperkte omvang</strong> (kort, gebald).</li>
+                  <li><strong>Eén intrige</strong> (geen complexe nevenintriges).</li>
+                  <li><strong>Eén hoofdpersonage (protagonist)</strong> in een beslissende fase van zijn leven.</li>
+                  <li><strong>Beperkt aantal nevenpersonages</strong>.</li>
+                  <li>Vaak <strong><em>in medias res</em></strong> (meteen midden in de actie beginnen).</li>
+                  <li>Vaak een <strong>open einde</strong> en/of een verrassende <strong>pointe</strong> (climax/wending op het einde).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">Camerastandpunten (blz. 13)</h4>
+              <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Totaalshot / Longshot:</strong> toont de volledige omgeving en plaatst het personage in het decor.</div>
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Mediumshot:</strong> personage (deels of volledig) goed in beeld, focus op lichaamstaal en handeling.</div>
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Close-up:</strong> gezicht of voorwerp heel dichtbij → toont emotie of belangrijk detail.</div>
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Over-the-shouldershot:</strong> over de schouder van personage A naar personage B (typisch bij dialogen).</div>
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Kikvorsperspectief:</strong> camera staat laag en kijkt omhoog → onderwerp lijkt groot, machtig, dreigend.</div>
+                <div class="p-3 bg-white border border-slate-200 rounded-xl"><strong>Vogelperspectief:</strong> camera staat hoog en kijkt omlaag → onderwerp lijkt klein, kwetsbaar, nietig.</div>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+              <h4 class="font-bold text-amber-950 mb-1.5">Stills &amp; kortfilm <em>L'Escale</em> (Pieter De Cnudde)</h4>
+              <p class="mb-2">Speelt zich af aan een <strong>tankstation</strong> met <strong>4 personages</strong>. Alles wat fout kan lopen, loopt fout: de <strong>wet van Murphy</strong>. Centraal staat het <strong>motief van de pen</strong> (verwijst naar <em>"De pen is machtiger dan het zwaard"</em>).</p>
+              <p class="text-xs font-semibold text-amber-900">Opbouw van een recensie: Alinea 1 = korte samenvatting (zonder spoilers) • Alinea 2 = thema &amp; diepere betekenis • Alinea 3 = persoonlijke beoordeling met argumenten.</p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-slate-900 mb-1">Functie van bijvoeglijke naamwoorden (adjectieven)</h4>
+              <p>Bijvoeglijke naamwoorden beschrijven <strong>aspecten van een zelfstandig naamwoord</strong> (eigenschap, leeftijd, kleur, vorm) én drukken vaak een <strong>oordeel, waarde of appreciatie</strong> uit (bv. <em>prachtige film</em>, <em>knap</em>, <em>ouderwets verhaal</em>).</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2, deel: 1, title: "2. Filmtaal: begrippen, credits, openings & productiehuizen",
+        short: "2. Filmtaal & productiehuizen",
+        html: `
+          <div class="space-y-5 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-4">
+                <h4 class="font-bold text-brand-900 mb-2">5 Beeldgroottes (afstand camera–onderwerp)</h4>
+                <ol class="list-decimal pl-4 space-y-1">
+                  <li><strong>Distant shot:</strong> decor/omgeving van heel ver; personen amper zichtbaar.</li>
+                  <li><strong>Long shot:</strong> omgeving ver in beeld, maar personages zijn goed zichtbaar en herkenbaar.</li>
+                  <li><strong>Medium shot:</strong> personage helemaal, tot de knieën of tot het middel.</li>
+                  <li><strong>Close-up:</strong> enkel het gelaat of een geïsoleerd voorwerp → emotie / aandacht.</li>
+                  <li><strong>Big close-up:</strong> deel van het gelaat (bv. ogen) of klein detail → sterke uitvergroting.</li>
+                </ol>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 mb-2">Beeldcompositie &amp; 3 Opnamehoeken</h4>
+                <p class="mb-2"><strong>Beeldcompositie:</strong> bewuste plaatsing van personages, decor en voorwerpen via lijnen &amp; vormen (horizontaal, verticaal, diagonaal, driehoeken, S-vormen, cirkels). Bv. in <em>Persepolis</em>: contrast, dominantie, samenhorigheid.</p>
+                <p><strong>3 Opnamehoeken:</strong> <em>Kikvorsperspectief</em> (camera lager → groot/machtig), <em>Normaal perspectief</em> (ooghoogte → neutraal), <em>Vogelperspectief</em> (camera hoger → klein/kwetsbaar).</p>
+              </div>
+            </div>
+
+            <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4">
+              <h4 class="font-bold text-brand-900 mb-2">Camerabewegingen</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Travel:</strong> echte fysieke verplaatsing van de camera tijdens het shot (<em>voorwaartse travel</em>, <em>zijwaartse travel</em> — ook verticaal bv. in een lift, <em>achterwaartse travel</em>).</li>
+                <li><strong>Zoom:</strong> "optische travel" zonder echte beweging; de lens heeft een variabele brandpuntsafstand.</li>
+                <li><strong>Vertigoshot / Dollyzoom</strong> (Alfred Hitchcock, <em>Vertigo</em>): de dolly rijdt achteruit terwijl de lens even snel inzoomt → duizelingwekkend effect waarbij het object op gelijke grootte blijft maar de achtergrond vervormt.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">Alle 24 Filmtermen</h4>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr><th class="p-2.5">#</th><th class="p-2.5">Term</th><th class="p-2.5">Betekenis</th><th class="p-2.5">#</th><th class="p-2.5">Term</th><th class="p-2.5">Betekenis</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 bg-white">
+                    <tr><td class="p-2 font-semibold">1</td><td class="p-2 font-bold text-brand-900">Shot</td><td class="p-2">Ononderbroken filmopname tussen twee cuts.</td><td class="p-2 font-semibold">13</td><td class="p-2 font-bold text-brand-900">Art director</td><td class="p-2">Verantwoordelijk voor visuele vormgeving, decors &amp; stijl.</td></tr>
+                    <tr><td class="p-2 font-semibold">2</td><td class="p-2 font-bold text-brand-900">Scène</td><td class="p-2">Reeks shots op dezelfde plaats en in dezelfde tijd.</td><td class="p-2 font-semibold">14</td><td class="p-2 font-bold text-brand-900">Storyboard</td><td class="p-2">Stripverhaal/tekeningen van alle geplande shots.</td></tr>
+                    <tr><td class="p-2 font-semibold">3</td><td class="p-2 font-bold text-brand-900">Sequentie</td><td class="p-2">Reeks scènes die samen een verhaaleenheid vormen.</td><td class="p-2 font-semibold">15</td><td class="p-2 font-bold text-brand-900">Call sheet</td><td class="p-2">Dagplanning voor cast &amp; crew (wie, wanneer, waar).</td></tr>
+                    <tr><td class="p-2 font-semibold">4</td><td class="p-2 font-bold text-brand-900">Draaiboek</td><td class="p-2">Uitgewerkt scenario met technische en praktische info.</td><td class="p-2 font-semibold">16</td><td class="p-2 font-bold text-brand-900">Trailer</td><td class="p-2">Korte promotiefilm / voorstukje om publiek te lokken.</td></tr>
+                    <tr><td class="p-2 font-semibold">5</td><td class="p-2 font-bold text-brand-900">Voice-over</td><td class="p-2">Stem die je hoort zonder dat de spreker in beeld praat.</td><td class="p-2 font-semibold">17</td><td class="p-2 font-bold text-brand-900">Gaffer</td><td class="p-2">Hoofdverantwoordelijke voor de belichting op de set.</td></tr>
+                    <tr><td class="p-2 font-semibold">6</td><td class="p-2 font-bold text-brand-900">Tagline</td><td class="p-2">Pakkende reclameslogan op de filmposter.</td><td class="p-2 font-semibold">18</td><td class="p-2 font-bold text-brand-900">Crew</td><td class="p-2">Alle technische en productionele medewerkers achter de schermen.</td></tr>
+                    <tr><td class="p-2 font-semibold">7</td><td class="p-2 font-bold text-brand-900">Cliffhanger</td><td class="p-2">Spannend, abrupt einde dat doet verlangen naar een vervolg.</td><td class="p-2 font-semibold">19</td><td class="p-2 font-bold text-brand-900">Cutter / Editor</td><td class="p-2">Monteur die de shots samenvoegt tot de definitieve film.</td></tr>
+                    <tr><td class="p-2 font-semibold">8</td><td class="p-2 font-bold text-brand-900">Spoiler</td><td class="p-2">Informatie die een belangrijke wending of het einde verklapt.</td><td class="p-2 font-semibold">20</td><td class="p-2 font-bold text-brand-900">Nasynchronisatie</td><td class="p-2">Originele stemmen vervangen door stemmen in een andere taal (dubben).</td></tr>
+                    <tr><td class="p-2 font-semibold">9</td><td class="p-2 font-bold text-brand-900">Morphing</td><td class="p-2">Speciaal effect waarbij één beeld vloeiend overgaat in een ander.</td><td class="p-2 font-semibold">21</td><td class="p-2 font-bold text-brand-900">Typecasting</td><td class="p-2">Acteur steeds voor hetzelfde soort rollen casten.</td></tr>
+                    <tr><td class="p-2 font-semibold">10</td><td class="p-2 font-bold text-brand-900">Credits</td><td class="p-2">Begin- en eindtitels (generiek) met namen van cast &amp; crew.</td><td class="p-2 font-semibold">22</td><td class="p-2 font-bold text-brand-900">Stills</td><td class="p-2">Stilstaande beelden/foto's uit een film (voor promotie/analyse).</td></tr>
+                    <tr><td class="p-2 font-semibold">11</td><td class="p-2 font-bold text-brand-900">Blue/Chroma key</td><td class="p-2">Filmen voor blauw/groen scherm om achtergrond digitaal te vervangen.</td><td class="p-2 font-semibold">23</td><td class="p-2 font-bold text-brand-900">Producent</td><td class="p-2">Zakelijk leider van het productiehuis (financiën, organisatie, promotie).</td></tr>
+                    <tr><td class="p-2 font-semibold">12</td><td class="p-2 font-bold text-brand-900">Remake</td><td class="p-2">Nieuwe verfilming van een reeds bestaande film.</td><td class="p-2 font-semibold">24</td><td class="p-2 font-bold text-brand-900">Grime</td><td class="p-2">Make-up, pruiken en speciale gelaatsaanpassingen (bv. wonden, ouderdom).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 text-xs">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 text-sm mb-2">Productiehuizen &amp; logo's</h4>
+                <p class="mb-2"><strong>3 taken o.l.v. producent:</strong> 1. Financiën, 2. Organisatie, 3. Promotie/marketing/verspreiding.</p>
+                <p class="mb-2"><strong>Logo's tonen:</strong> afkomst, genre/stijl (<em>MGM</em> = glamoureuze spektakelfilms/hogere klasse bv. <em>James Bond</em>; <em>Warner Bros</em> = sociaal drama &amp; misdaad/lagere klasse bv. <em>Casablanca</em>; <em>Universal</em> = duistere horror bv. <em>Dracula, Frankenstein</em>) en samenwerking (vandaag vaak meerdere logo's door hoge kosten).</p>
+                <p><strong>Waarschuwingslogo's:</strong> antipiraterij + Kijkwijzer (leeftijd: AL, 6, 9, 12, 16; geweld, angst, seks, drugs, discriminatie).</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 text-sm mb-2">Opening credits (generiek)</h4>
+                <p class="mb-2"><strong>Waarom?</strong> Film = <strong>groepsproduct</strong> → fatsoenlijk om belangrijkste cast &amp; crew te noemen.</p>
+                <ol class="list-decimal pl-4 space-y-1">
+                  <li><strong>Title card:</strong> eenvoudigst (bv. <em>The Bride of Frankenstein</em>, 1935).</li>
+                  <li><strong>Title sequence:</strong> peetvader <strong>Saul Bass</strong> (Hitchcock, <em>Vertigo</em>); beroemdste door <strong>Friz Freleng</strong> (<em>Pink Panther</em>, 1963).</li>
+                  <li><strong>Credits sequence:</strong> bv. <em>Man of Steel</em>.</li>
+                  <li><strong>Cold open / pre-credits:</strong> scène vóór titels (bv. <em>Bowling for Columbine</em>, Michael Moore).</li>
+                  <li><strong>Andere / combinaties / geen credits:</strong> bv. <em>Avatar</em>.</li>
+                </ol>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 text-sm mb-2">Openingsscènes</h4>
+                <p class="mb-2"><strong>Doel:</strong> film duidelijk inleiden + aandacht &amp; interesse wekken (<em>"You never have a second chance to make a first impression"</em>).</p>
+                <ol class="list-decimal pl-4 space-y-1">
+                  <li><strong>Personage-opening:</strong> <em>Shrek</em></li>
+                  <li><strong>Situatie-opening:</strong> <em>The Boy in the Striped Pyjamas</em> (WOII/deportaties)</li>
+                  <li><strong>Thema-opening:</strong> <em>Forrest Gump</em> (pluimpje = reizen &amp; toeval)</li>
+                  <li><strong>Actie-opening:</strong> <em>Mission Impossible II</em></li>
+                  <li><strong>Andere / combinaties:</strong> <em>Perfume</em></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3, deel: 1, title: "3. Teksten met body (blz. 15 e.v.)",
+        short: "3. Teksten met body",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-brand-900 font-medium">
+              💡 <strong>Examentip:</strong> Op het examen krijg je het overzicht van de 6 vaste tekststructuren. Je moet ze vlot kunnen <strong>herkennen</strong> en <strong>toepassen op een nieuwe tekst</strong>! Let op: in langere teksten komen vaak <strong>gemengde vaste structuren</strong> voor (structuren lopen door elkaar en vragen staan niet altijd in vaste volgorde).
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-brand-900 text-white">
+                  <tr><th class="p-3">Tekststructuur</th><th class="p-3">Exacte deelvragen</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr><td class="p-3 font-bold text-brand-900">1. Probleemstructuur</td><td class="p-3">Wat is het probleem? • Wat zijn de oorzaken? • Wat zijn de gevolgen? • Wat zijn de mogelijke oplossingen?</td></tr>
+                  <tr><td class="p-3 font-bold text-brand-900">2. Evaluatiestructuur</td><td class="p-3">Wat wordt beoordeeld? • Wat zijn de criteria (beoordelingspunten)? • Wat zijn de voor- en nadelen? • Wat is het eindoordeel / de conclusie?</td></tr>
+                  <tr><td class="p-3 font-bold text-brand-900">3. Onderzoeksstructuur</td><td class="p-3">Wat is de onderzoeksvraag / hypothese? • Hoe werd het onderzoek uitgevoerd (methode)? • Wat zijn de resultaten? • Wat is de conclusie?</td></tr>
+                  <tr><td class="p-3 font-bold text-brand-900">4. Ontwikkelingsstructuur</td><td class="p-3">Hoe was de situatie vroeger? • Welke veranderingen/fasen deden zich voor? • Hoe is de situatie nu? • Wat wordt er verwacht voor de toekomst?</td></tr>
+                  <tr><td class="p-3 font-bold text-brand-900">5. Handelingsstructuur</td><td class="p-3">Wat is het doel? • Wat heb je nodig (middelen/materialen)? • Welke stappen moet je in welke volgorde uitvoeren? • Wat is het resultaat?</td></tr>
+                  <tr><td class="p-3 font-bold text-brand-900">6. Maatregelstructuur</td><td class="p-3">Welke maatregel wordt genomen? • Waarom / met welk doel wordt ze genomen? • Hoe wordt ze uitgevoerd? • Wat zijn de (verwachte) effecten/gevolgen?</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">Overzicht signaalwoorden &amp; tekstverbanden</h4>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Opsomming:</strong> ten eerste, bovendien, ook, daarnaast, ten slotte</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Tijd:</strong> eerst, daarna, vervolgens, vroeger, terwijl, zodra</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Reden / argument:</strong> want, omdat, aangezien, immers, namelijk</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Oorzaak–gevolg:</strong> daardoor, doordat, bijgevolg, dus, waardoor</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Doel:</strong> om te, opdat, met als doel, teneinde</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Middel:</strong> door middel van, met behulp van, via</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Voorwaarde:</strong> als, indien, mits, op voorwaarde dat, tenzij</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Relativering / toegeving:</strong> hoewel, ofschoon, ondanks, toch, weliswaar</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Tegenstelling:</strong> maar, echter, daarentegen, integendeel, enerzijds… anderzijds</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Vergelijking:</strong> zoals, net als, vergeleken met, evenals</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Omschrijving / voorbeeld:</strong> bijvoorbeeld, zoals, onder meer, dat wil zeggen</div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg"><strong>Toelichting / conclusie / samenvatting:</strong> met andere woorden, dus, kortom, samenvattend, bijgevolg</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4, deel: 1, title: "4. De les spellen (blz. 27, 30-31)",
+        short: "4. De les spellen",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <p>De officiële Nederlandse spelling wordt sinds <strong>1980</strong> vastgelegd door de <strong>Nederlandse Taalunie</strong> en is verplicht voor overheid en onderwijs.</p>
+
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="p-4 bg-blue-50/70 border border-blue-100 rounded-xl">
+                <h4 class="font-bold text-brand-900 mb-1">1. Standaarduitspraak</h4>
+                <p class="text-xs">Basisbeginsel: we spellen volgens de standaarduitspraak, niet volgens dialect (<em>ballon</em> niet <em>blon</em>, <em>buiten</em> niet <em>buutn</em>). Dekt ook uitspraakvarianten zoals <em>politie</em>, <em>auto</em>.</p>
+              </div>
+              <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl">
+                <h4 class="font-bold text-brand-900 mb-1">2. Morfologie</h4>
+                <p class="text-xs mb-1"><strong>a) Gelijkvormigheid:</strong> zelfde woord(deel) zoveel mogelijk gelijk schrijven (<em>paard</em> met -d door <em>paarden</em>; <em>ik heb</em> door <em>hebben</em>; uitz.: <em>huis, graaf, eet</em>).</p>
+                <p class="text-xs"><strong>b) Analogie:</strong> zelfde grammaticale vorm op zelfde manier vormen (<em>hij wordt</em> met -t net als <em>hij loopt</em>).</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                <h4 class="font-bold text-slate-900 mb-1">3. Etymologie</h4>
+                <p class="text-xs">Herkomst en oudere spelling blijven zichtbaar: <em>ij/ei</em> (<em>stijl/steil</em>), <em>au/ou</em> (<em>rauw/rouw</em>), <em>thuis, erwt</em>, en uitheemse woorden (<em>hockey, weekend, aquarium, psyche</em>).</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">Analogiestrategie: De 10 kapstokwoorden voor hoofdletters (blz. 30-31)</h4>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-100 text-slate-700 font-bold">
+                    <tr><th class="p-2.5">Kapstokwoord</th><th class="p-2.5">Analoge voorbeelden</th><th class="p-2.5">Regel</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 bg-white">
+                    <tr><td class="p-2.5 font-bold">de renaissance</td><td class="p-2.5">de barok, de middeleeuwen</td><td class="p-2.5">Stijlperiodes &amp; tijdperken: kleine letter</td></tr>
+                    <tr><td class="p-2.5 font-bold">freudiaans</td><td class="p-2.5">kafkaësk</td><td class="p-2.5">Afleiding van persoonsnaam: kleine letter</td></tr>
+                    <tr><td class="p-2.5 font-bold">een glas champagne</td><td class="p-2.5">een fles bordeaux, parma</td><td class="p-2.5">Product genoemd naar streek: kleine letter</td></tr>
+                    <tr><td class="p-2.5 font-bold">islamitisch</td><td class="p-2.5">joods-orthodox, boeddhistisch</td><td class="p-2.5">Godsdiensten &amp; levensbeschouwingen: kleine letter</td></tr>
+                    <tr><td class="p-2.5 font-bold">de nieuwjaarsduik</td><td class="p-2.5">een moederdagcadeau, paasvakantie</td><td class="p-2.5">Samenstelling met feestdag: kleine letter</td></tr>
+                    <tr><td class="p-2.5 font-bold">een Picasso</td><td class="p-2.5">een Lagerfeld</td><td class="p-2.5">Kunstwerk/creatie van maker: hoofdletter</td></tr>
+                    <tr><td class="p-2.5 font-bold">de Tweede Wereldoorlog</td><td class="p-2.5">de Guldensporenslag</td><td class="p-2.5">Historische gebeurtenis: hoofdletter</td></tr>
+                    <tr><td class="p-2.5 font-bold">Pasen</td><td class="p-2.5">Nieuwjaar, het Suikerfeest</td><td class="p-2.5">Officiële feestdag: hoofdletter</td></tr>
+                    <tr><td class="p-2.5 font-bold">West-Vlaams</td><td class="p-2.5">Oost-Europees, Zuid-Italiaanse</td><td class="p-2.5">Aardrijkskundige naam + windrichting: beide hoofdletter + streepje</td></tr>
+                    <tr><td class="p-2.5 font-bold">een Tarantinofilm</td><td class="p-2.5">Shakespearedrama, de Erasmushogeschool, Armanipak</td><td class="p-2.5">Samenstelling met eigennaam: hoofdletter, aaneen</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs">
+              <strong>Kernvoorbeelden blz. 27:</strong> <em>Goudse kaas, vergrote, Zuid-Italiaanse, jockeys, impresario, 70-plusser, grilt, Armanipak, vicevoorzitter, paasvakantie, geüpgraded, horeca-uitbaters, groentesoep</em>.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5, deel: 1, title: "5. Goed genoteerd is goed geleerd (blz. 37-38)",
+        short: "5. Goed genoteerd",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <h4 class="font-bold text-brand-900">1. Feitenketting</h4>
+                <p class="text-xs mt-1"><strong>Wanneer?</strong> Chronologische volgorde, tijdlijn of opeenvolgende gebeurtenissen.<br/><strong>Voorbeeld:</strong> tijdlijn van een historische gebeurtenis of verhaallijn.</p>
+              </div>
+              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <h4 class="font-bold text-brand-900">2. Waaierschema</h4>
+                <p class="text-xs mt-1"><strong>Wanneer?</strong> Eén hoofdonderwerp opsplitsen in subcategorieën en kenmerken (boomstructuur).<br/><strong>Voorbeeld:</strong> soorten camerabewegingen onderverdelen in travel, zoom, vertigoshot.</p>
+              </div>
+              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <h4 class="font-bold text-brand-900">3. Tabelschema</h4>
+                <p class="text-xs mt-1"><strong>Wanneer?</strong> Twee of meer onderwerpen systematisch vergelijken op vaste criteria.<br/><strong>Voorbeeld:</strong> Romaanse vs. Gotische bouwstijl (of Karelroman vs. Arthurroman).</p>
+              </div>
+              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <h4 class="font-bold text-brand-900">4. Flowchart / Stroomschema</h4>
+                <p class="text-xs mt-1"><strong>Wanneer?</strong> Stappen en ja/nee-beslissingen in een proces (bv. TikTok-uploadcheck).<br/><strong>Onderdelen:</strong> begin-/eindpunten, stappen/vragen, pijlen. <strong>Voordeel:</strong> veel overzichtelijker &amp; sneller dan doorlopende tekst.</p>
+              </div>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 text-xs">
+              <h4 class="font-bold text-brand-900 text-sm mb-1">De Cornellmethode (4 vakken)</h4>
+              <p>Een gestructureerde notitiemethode met 4 zones op een blad: <strong>1. Titel/datum</strong> (bovenaan), <strong>2. Kernwoorden/vragen</strong> (linkerkolom), <strong>3. Uitgebreide notities</strong> (rechterkolom), <strong>4. Korte samenvatting</strong> (onderaan).</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6, deel: 1, title: "6. Niet vies van advies (blz. 47-49)",
+        short: "6. Niet vies van advies",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-brand-900 mb-2">Visueel Communicatieschema</h4>
+              <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold my-2">
+                <span class="px-3 py-1.5 bg-brand-900 text-white rounded-lg">Zender</span>
+                <span>→</span>
+                <span class="px-3 py-1.5 bg-blue-100 text-brand-900 rounded-lg border border-blue-200">Boodschap (via Code &amp; Kanaal/Medium)</span>
+                <span>→</span>
+                <span class="px-3 py-1.5 bg-brand-900 text-white rounded-lg">Ontvanger</span>
+              </div>
+              <p class="text-xs text-center text-slate-600 mt-2">Steeds met een <strong>Doel</strong> (informeren, overtuigen, ontspannen…) en vaak met <strong>Terugkoppeling (feedback)</strong>.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-4">
+                <h4 class="font-bold text-brand-900 mb-2">4 Eisen van effectieve &amp; efficiënte communicatie</h4>
+                <ol class="list-decimal pl-4 space-y-1 text-xs">
+                  <li><strong>Begrijpelijk / duidelijk:</strong> heldere structuur, geen onnodig jargon.</li>
+                  <li><strong>Aantrekkelijk:</strong> verzorgde lay-out, vlotte stijl, boeiend.</li>
+                  <li><strong>Gepast:</strong> afgestemd op doelpubliek, register en situatie.</li>
+                  <li><strong>Correct:</strong> foutloze spelling, grammatica en interpunctie.</li>
+                </ol>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <h4 class="font-bold text-slate-900 mb-2">Betrouwbare taaladviessites</h4>
+                <ul class="list-disc pl-4 space-y-1 text-xs">
+                  <li><strong>woordenlijst.org</strong> (Het Groene Boekje — officiële spelling)</li>
+                  <li><strong>taaladvies.net</strong> (Taalunie — grammatica &amp; stijl)</li>
+                  <li><strong>onzetaal.nl</strong> (Genootschap Onze Taal)</li>
+                  <li><strong>Van Dale</strong> (betekenis &amp; gebruik)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs">
+              <h4 class="font-bold text-amber-950 text-sm mb-1.5">Praktische taaltips (blz. 48-49)</h4>
+              <div class="grid sm:grid-cols-2 gap-1.5">
+                <div>• Uur: <strong>13.30 uur</strong> (niet <em>13h30</em>)</div>
+                <div>• Samenstelling: <strong>champagnebrunch</strong></div>
+                <div>• <strong>ten slotte</strong> (opsomming/einde) vs. <strong>tenslotte</strong> (immers)</div>
+                <div>• Gebiedende wijs: <strong>vermeld</strong> (geen -t!)</div>
+                <div>• <strong>hij wil</strong> (geen -t!)</div>
+                <div>• <strong>het meisje dat</strong> (het-woord → dat)</div>
+                <div>• <strong>beter dan ik</strong> (vergrotende trap → dan)</div>
+                <div>• <strong>risotto</strong>, <strong>Ardense ham</strong>, <strong>u heeft / u hebt</strong></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7, deel: 1, title: "7. Groter dan/als & Man over woord (blz. 55-58 + bundel)",
+        short: "7. Groter dan/als & Man over woord",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4">
+              <h4 class="font-bold text-brand-900 mb-1">De Drie-eenheid der Grammatica (3 T's — Peter-Arno Coppen)</h4>
+              <p class="text-xs"><strong>1. Taalnorm</strong> (de officiële regels) • <strong>2. Taalwerkelijkheid</strong> (wat mensen echt zeggen/schrijven) • <strong>3. Taalgevoel</strong> (intuïtie van sprekers).<br/><em>Dynamische visie:</em> taal leeft en verandert; uiteindelijk volgt de taalnorm de taalwerkelijkheid.</p>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-800 font-bold">
+                  <tr><th class="p-2.5">Normatieve taalkunde</th><th class="p-2.5">Descriptieve taalkunde</th></tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-100">
+                  <tr><td class="p-2.5">Schrijft voor hoe taal <strong>hoort</strong> te zijn (goed/fout).</td><td class="p-2.5"><strong>Beschrijft</strong> neutraal hoe mensen taal echt gebruiken.</td></tr>
+                  <tr><td class="p-2.5">Streng, vasthouden aan regels (bv. Balthasar Huydecoper).</td><td class="p-2.5">Wetenschappelijk, zonder oordeel (bv. sociolinguïstiek).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+              <p><strong>Sociolinguïstiek:</strong> onderzoekt de relatie tussen taal en samenleving (leeftijd, klasse, opleiding, beroep). <em>Omwegvraag Pieter in Utrecht:</em> hij vroeg "Wie heeft de hoogste staatsschuld: België of Nederland?" om onbewust taalgebruik (<em>groter dan/als</em>) te testen zonder dat mensen op hun taal letten.</p>
+              <p><strong><em>Man over woord</em>:</strong> <em>infotainmentprogramma</em> (porte-manteauwoord) met een duidelijk gekleurde, spottende houding t.o.v. Huydecoper.</p>
+              <p><strong>Balthasar Huydecoper (18e eeuw):</strong> Nederlandse taalkundige die strenge regels (zoals <em>groter dan</em>) baseerde op 17e-eeuwse teksten (Vondel) vanuit angst voor taalverloedering (normatief/ouderwets).</p>
+              <p><strong>Jan Stroop:</strong> stelt dat Vlamingen en Nederlanders al 300 jaar worstelen met die kunstmatige regel; jongeren storen zich er niet aan, ouderen/docenten wel; zodra niemand er nog om geeft, verdwijnt de regel.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-rose-50/60 border border-rose-200 rounded-xl">
+                <h4 class="font-bold text-rose-900 text-sm mb-1.5">Contaminatie (taalfout!)</h4>
+                <p class="mb-2">Onbewuste vermenging van twee woorden of uitdrukkingen met gelijkaardige betekenis.</p>
+                <p><strong>Voorbeelden:</strong> <em>optelefoneren</em> (opbellen + telefoneren), <em>kost duur</em> (kost veel + is duur), <em>behoort tot een van de</em>, <em>zo optimaal mogelijk</em>, <em>weegt zwaar</em>, <em>niet ondenkbeeldig</em>, <em>erin gelukt</em>, <em>zich verexcuseren</em>, <em>als chauffeur zijnde</em>, <em>geheel niet</em>.</p>
+              </div>
+              <div class="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl">
+                <h4 class="font-bold text-emerald-900 text-sm mb-1.5">Porte-manteauwoord / Blend / Kofferwoord (creatief!)</h4>
+                <p class="mb-2">Bewuste, creatieve versmelting van twee woorden tot één nieuw woord met gecombineerde betekenis.</p>
+                <p><strong>Voorbeelden:</strong> <em>brunch</em> (breakfast + lunch), <em>digibeet</em>, <em>infomercial</em>, <em>advertorial</em>, <em>conculega</em>, <em>glamping</em>, <em>sexting</em>, <em>webinar</em>, <em>infotainment</em>.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8, deel: 1, title: "8. Canon uitgelicht: Jacob van Maerlant (blz. 67 e.v.)",
+        short: "8. Jacob van Maerlant",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <p><strong>Literaire canon:</strong> een overzicht van invloedrijke, waardevolle literaire werken die maatgevend zijn voor een taal en cultuur.</p>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-4 text-xs space-y-1.5">
+                <h4 class="font-bold text-brand-900 text-sm">Jacob van Maerlant (13e eeuw)</h4>
+                <p>• Grondlegger van de <strong>didactische literatuur</strong> (leerletterkunde).</p>
+                <p>• <strong>Vader/voorloper van de literaire non-fictie</strong> (vergelijkbaar met Geert Mak: waargebeurde feiten levendig en literair brengen).</p>
+                <p>• <strong>Doel:</strong> hoofddoel = <strong>informeren</strong> (<em>nutscap ende waer</em>), onderschikkend doel = <strong>ontspannen</strong> (<em>daghcortinghe</em>).</p>
+                <p>• <strong>Doelgroep:</strong> de opkomende <strong>rijke burgerij</strong>. Hij leefde van zijn pen dankzij <strong>sponsors / mecenassen</strong>.</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1.5">
+                <h4 class="font-bold text-slate-900 text-sm"><em>Der Naturen Bloeme</em> (ook: <em>Spieghel Historiael</em>)</h4>
+                <p>• Middeleeuwse <strong>natuurencyclopedie op gepaard rijm</strong>.</p>
+                <p>• Bewerking van een Latijnse tekst: Maerlant dacht dat die van <strong>Albertus Magnus</strong> was, maar eigenlijk was die van diens leerling <strong>Thomas van Cantimpré</strong>.</p>
+                <p>• <strong>Inhoud:</strong> dieren (<em>De haring, De mug</em>), planten, medische weetjes (knoflook tegen muggen) en foutieve middeleeuwse kennis (olifanten hebben geen knieën, haring leeft enkel van water).</p>
+                <p>• Overgeleverd in <strong>11 handschriften</strong>; kopiisten schreven trefwoorden in de rand om snel te kunnen opzoeken.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 9, deel: 1, title: "9. Taalredactie Deel 1 (blz. 73-76, 79-80) + Werkwoordspelling",
+        short: "9. Taalredactie Deel 1",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-blue-50/60 border border-blue-100 rounded-xl">
+                <h4 class="font-bold text-brand-900 text-sm mb-1.5">Werkwoordspelling o.t.t. &amp; Engelse werkwoorden</h4>
+                <p class="mb-2">Gebruik de analogie met <em>werken</em> (stam + t) en let op inversie (<em>werk je</em> → geen -t!). Bij Engelse werkwoorden volg je de Nederlandse regels:</p>
+                <p><em>timen → timet, racen → racet, uploaden → uploadt, deleten → deletet, barbecueën → barbecuet, breakdancen → breakdancet, bingoën → bingoot, saven → savet, promoten → promoot, baseballen → baseballt, grillen → grilt, stressen → strest, updaten → update je, bridgen → bridget</em>.</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">Slaan vs. slagen &amp; Verwarwoorden</h4>
+                <p><strong>Slaan vs. slagen:</strong> <em>ontslaan/ontslagen, verslagen, geslagen, sloeg</em> VS. <em>slaagde erin, geslaagd</em>.</p>
+                <p><strong>Verwarwoorden:</strong> <em>kritiek</em> (ernstig/gevaarlijk) vs. <em>kritisch</em> (oordelend); <em>over het algemeen</em> (meestal) vs. <em>in het algemeen</em> (algemeen gesteld); <em>te veel</em> (hoeveelheid) vs. <em>teveel</em> (overschot, met lidwoord); <em>elk jaar</em> (jaarlijks) vs. <em>om het jaar</em> (om de 2 jaar).</p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs">
+              <strong>Inprentwoorden:</strong> <em>missionaris, anciënniteit, onmiddellijk, dromedaris, omelet, onverbiddelijk, postpakket, fascisme, acclimatiseren, agressief, faillissement</em>.
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-white border border-slate-200 rounded-xl">
+                <h4 class="font-bold text-brand-900 text-sm mb-2">Academische taal Deel 1 (14 begrippen)</h4>
+                <ul class="space-y-1">
+                  <li><strong>biodiversiteit:</strong> verscheidenheid aan levensvormen</li>
+                  <li><strong>cultiveren:</strong> kweken, ontwikkelen, in stand houden</li>
+                  <li><strong>bakens verzetten:</strong> een nieuwe koers varen / veranderen</li>
+                  <li><strong>decennium:</strong> tijdperk van 10 jaar</li>
+                  <li><strong>dermatoloog:</strong> huidarts</li>
+                  <li><strong>er bekaaid vanaf komen:</strong> er slecht uitkomen, nadeel ondervinden</li>
+                  <li><strong>exoot:</strong> uitheemse plant of dier</li>
+                  <li><strong>belagen:</strong> aanvallen, lastigvallen</li>
+                  <li><strong>in de klappen delen:</strong> mee de gevolgen/schade dragen</li>
+                  <li><strong>in weerwil van:</strong> ondanks</li>
+                  <li><strong>interventie:</strong> tussenkomst, ingreep</li>
+                  <li><strong>kemphanen:</strong> hevige tegenstanders/rivalen</li>
+                  <li><strong>primeren:</strong> voorrang hebben, het belangrijkst zijn</li>
+                  <li><strong>turven:</strong> tellen met streepjes</li>
+                </ul>
+              </div>
+              <div class="p-4 bg-white border border-slate-200 rounded-xl">
+                <h4 class="font-bold text-brand-900 text-sm mb-2">Bijvoeglijke naamwoorden (spelling &amp; betekenis)</h4>
+                <p class="leading-relaxed"><em>constitutioneel</em> (grondwettelijk), <em>frauduleus</em> (bedrieglijk), <em>fabelachtig</em> (geweldig/ongelooflijk), <em>familiair</em> (vertrouwelijk/gezins-), <em>tumultueus</em> (rumoerig/chaotisch), <em>maniakaal</em> (bezeten/overdreven), <em>ceremonieel</em> (plechtig), <em>elitair</em> (voor een kleine bovenlaag), <em>clownesk</em> (als een clown), <em>rancuneus</em> (wrok koesterend), <em>notarieel</em> (van de notaris), <em>contractueel</em> (via contract), <em>conventioneel</em> (traditioneel/gebruikelijk), <em>prestigieus</em> (aanzienlijk/eervol), <em>comateus</em> (in coma).</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10, deel: 2, title: "10. Argumenteren: Engels is het nieuwe Latijn (blz. 90 e.v.)",
+        short: "10. Argumenteren & Engels",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-blue-50/70 border border-blue-100 rounded-xl">
+                <h4 class="font-bold text-brand-900 text-sm mb-1.5">Standpunt &amp; Soorten argumenten</h4>
+                <p class="mb-2"><strong>Standpunt:</strong> subjectief, bondig, te testen met de <em>want/dus-proef</em>.</p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Feitelijk/objectief argument</strong> (cijfers, onderzoek)</li>
+                  <li><strong>Autoriteitsargument</strong> (expert, instantie)</li>
+                  <li><strong>Ervaringsargument / voorbeeld</strong></li>
+                  <li><strong>Moreel / normatief argument</strong> (waarden &amp; normen)</li>
+                  <li><strong>Emotioneel argument</strong> (gevoelens)</li>
+                  <li><strong>Nut- / gevolgargument</strong> (voordeel of nadeel)</li>
+                  <li><strong>Vergelijkingsargument</strong></li>
+                </ul>
+                <p class="mt-2"><strong>Structuur:</strong> enkelvoudig, meervoudig (<em>nevenschikkend</em> = los van elkaar vs. <em>onderschikkend</em> = argument onderbouwt argument), tegenargument + weerlegging, verzwegen argument.</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                <h4 class="font-bold text-slate-900 text-sm">Feit vs. Mening &amp; Objectief vs. Subjectief</h4>
+                <p><strong>Feit (objectief):</strong> controleerbaar, waar of onwaar (bv. <em>Engels is een officiële taal in Ierland</em>).<br/><strong>Mening (subjectief):</strong> persoonlijk oordeel, waardegebonden (bv. <em>Engels klinkt mooier dan Nederlands</em>).</p>
+                <h4 class="font-bold text-slate-900 text-sm pt-1">Engels als <em>lingua franca</em></h4>
+                <p>Internationale voertaal tussen sprekers met verschillende moedertalen (vroeger Latijn, nu Engels).<br/><strong>Voordelen:</strong> vlotte internationale handel, wetenschap, reizen.<br/><strong>Nadelen:</strong> verarming/verdringing van kleinere talen, ongelijkheid t.o.v. native speakers.</p>
+                <h4 class="font-bold text-slate-900 text-sm pt-1">Denotatie vs. Connotatie</h4>
+                <p><strong>Denotatie:</strong> letterlijke woordenboekbetekenis. <strong>Connotatie (gevoelswaarde):</strong> positieve, neutrale of negatieve bijklank (bv. <em>zuinig / gierig</em>, <em>slank / mager</em>, <em>zelfverzekerd / arrogant</em>).</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 11, deel: 2, title: "11. Invalshoeken over tv-reportages (blz. 97 e.v.)",
+        short: "11. Invalshoeken tv-reportages",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 text-xs">
+              <h4 class="font-bold text-brand-900 text-sm mb-1">Humaninterestjournalistiek</h4>
+              <p>Journalistiek die focust op de <strong>menselijke kant</strong> van een verhaal, met nadruk op emoties en persoonlijke getuigenissen. <strong>Doelen:</strong> empathie opwekken, een groot/abstract thema tastbaar maken, en het publiek boeien/betrekken.</p>
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-brand-900 text-white">
+                  <tr><th class="p-2.5">Kenmerk</th><th class="p-2.5">Hard nieuws</th><th class="p-2.5">Zacht nieuws</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  <tr><td class="p-2.5 font-bold">Urgentie</td><td class="p-2.5">Zeer actueel, dringend (vandaag gebeurd)</td><td class="p-2.5">Minder tijdsgebonden, achtergrond</td></tr>
+                  <tr><td class="p-2.5 font-bold">Onderwerp</td><td class="p-2.5">Politiek, economie, rampen, oorlog, misdaad</td><td class="p-2.5">Lifestyle, cultuur, persoonlijke verhalen, human interest</td></tr>
+                  <tr><td class="p-2.5 font-bold">Toon &amp; opbouw</td><td class="p-2.5">Zakelijk, objectief, omgekeerde piramide</td><td class="p-2.5">Verhalend, emotioneel, sfeerscheppend</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-3"><strong>Beeldtaal in screenshots:</strong> camerastandpunt (kikvors/vogel), beeldgrootte (bv. <em>close-up</em> benadrukt verdriet of emotie) en belichting (donker = somber, licht = hoopvol) versterken bewust de gekozen invalshoek.</p>
+          </div>
+        `
+      },
+      {
+        id: 12, deel: 2, title: "12. Held of geveld? Middeleeuwse epische literatuur (blz. 101 e.v.)",
+        short: "12. Middeleeuwse epiek",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-brand-900 text-white">
+                  <tr><th class="p-2.5">Kenmerk</th><th class="p-2.5">Karelroman (Voorhoofs)</th><th class="p-2.5">Arthurroman (Hoofs)</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  <tr><td class="p-2.5 font-bold">Centrale koning</td><td class="p-2.5">Karel de Grote (historische kern)</td><td class="p-2.5">Koning Arthur (legendarisch/fictief)</td></tr>
+                  <tr><td class="p-2.5 font-bold">Sfeer &amp; magie</td><td class="p-2.5">Realistisch, rauw, weinig magie (wel God/engelen)</td><td class="p-2.5">Sprookjesachtig, magisch (sprekende vos, zwevend schaakbord)</td></tr>
+                  <tr><td class="p-2.5 font-bold">Thema's</td><td class="p-2.5">Feodale trouw, strijd tegen ongelovigen/verraders</td><td class="p-2.5">Queeste (zoektocht), hoofse liefde, zelfontplooiing</td></tr>
+                  <tr><td class="p-2.5 font-bold">Ridderideaal</td><td class="p-2.5">Ruw, fysieke kracht, moed, onvoorwaardelijke trouw</td><td class="p-2.5">Beschaafd, hoffelijk, dapper, beschermt zwakkeren</td></tr>
+                  <tr><td class="p-2.5 font-bold">Rol van de vrouw</td><td class="p-2.5">Ondergeschikt, vaak naamloos/object (bv. zus van Karel)</td><td class="p-2.5">Hooggeplaatst, vereerd, inspiratiebron (bv. Ysabele)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                <h4 class="font-bold text-brand-900 text-sm">Navertelling 1: <em>Karel ende Elegast</em></h4>
+                <p>1. Een <strong>engel</strong> beveelt koning Karel driemaal om te gaan stelen. Karel trekt anoniem het bos in als <strong>Adelbrecht</strong>.</p>
+                <p>2. Hij ontmoet een <strong>zwarte ridder</strong> (zwart = duivel): de verbannen <strong>Elegast</strong>. Elegast weigert bij de koning te stelen (<strong>feodale trouw!</strong>).</p>
+                <p>3. Ze breken in bij Karels schoonbroer <strong>Eggeric van Eggermonde</strong>. Karel is een onervaren dief (gebruikt een <em>ploegijzer</em>).</p>
+                <p>4. In het kasteel hoort Elegast een ruzie in bed: Eggeric verklapt zijn <strong>moordcomplot</strong> tegen Karel aan zijn vrouw (de <strong>naamloze zus van Karel</strong> → vrouw = onbelangrijk) en slaat haar een <strong>bloedneus</strong>. Elegast vangt het <strong>bloed op als bewijs</strong>.</p>
+                <p>5. Aan het hof ontkent Eggeric. Elegast toont het bloed → tweegevecht (<strong>godsoordeel</strong>) → Eggeric wordt onthoofd en opgehangen; Elegast wordt in ere hersteld.</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                <h4 class="font-bold text-brand-900 text-sm">Navertelling 2: <em>Walewein en het zwevende schaakbord</em></h4>
+                <p>1. Aan het hof van Arthur verschijnt een <strong>zwevend schaakbord</strong>. Walewein vertrekt op een <strong>queeste</strong> met zijn paard <strong>Gringolet</strong>.</p>
+                <p>2. <strong>Kettingqueeste:</strong> <strong>Koning Wonder</strong> wil het schaakbord enkel ruilen voor het <strong>Zwaard met de Twee Ringen</strong> van <strong>Koning Amoraen</strong>. Amoraen wil het zwaard enkel ruilen voor prinses <strong>Ysabele</strong>, dochter van <strong>Koning Assentijn</strong>.</p>
+                <p>3. Met hulp van de sprekende <strong>vos Roges</strong> (een betoverde prins) bevrijdt Walewein Ysabele.</p>
+                <p>4. Op de terugweg blijkt Amoraen gestorven → Walewein ruilt het zwaard bij Koning Wonder voor het schaakbord (Roges wordt verlost uit zijn betovering) en keert triomfantelijk terug naar Arthur met schaakbord én Ysabele.</p>
+              </div>
+            </div>
+
+            <!-- SVG Cirkelstructuur -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-3 text-center">Visuele Cirkelstructuur (A → B → C → B → A)</h4>
+              <svg viewBox="0 0 600 180" class="w-full max-w-xl mx-auto h-auto">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                  </marker>
+                </defs>
+                <!-- Cirkelpad -->
+                <ellipse cx="300" cy="92" rx="220" ry="62" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-dasharray="6,4"/>
+                <!-- Pijlen -->
+                <path d="M 105 70 Q 170 25 270 30" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+                <path d="M 330 30 Q 430 25 495 70" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+                <path d="M 495 115 Q 430 160 330 155" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+                <path d="M 270 155 Q 170 160 105 115" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+                <!-- Knooppunten -->
+                <rect x="18" y="68" width="128" height="48" rx="10" fill="#1e3a8a"/>
+                <text x="82" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">A. HOF (Start/Einde)</text>
+                <text x="82" y="104" text-anchor="middle" fill="#bfdbfe" font-size="9">Arthur / Karel</text>
+
+                <rect x="235" y="8" width="130" height="42" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="300" y="26" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">B. Tussenstation</text>
+                <text x="300" y="40" text-anchor="middle" fill="#475569" font-size="9">Wonder &amp; Amoraen / Bos</text>
+
+                <rect x="454" y="68" width="128" height="48" rx="10" fill="#2563eb"/>
+                <text x="518" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">C. Keerpunt</text>
+                <text x="518" y="104" text-anchor="middle" fill="#dbeafe" font-size="9">Assentijn / Kasteel Eggeric</text>
+
+                <rect x="235" y="132" width="130" height="40" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="300" y="150" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">B. Terugkeer</text>
+                <text x="300" y="164" text-anchor="middle" fill="#475569" font-size="9">Ruil bij Wonder / Bewijs</text>
+              </svg>
+            </div>
+
+            <p class="text-xs bg-amber-50/70 border border-amber-200 rounded-xl p-3"><strong>De Alfaman:</strong> koppeling tussen het ruwe voorhoofse manbeeld (dominantie, fysieke kracht, weinig emotie tonen) en het moderne debat rond de "alfaman" versus hoofsheid, respect en gelijkwaardigheid.</p>
+          </div>
+        `
+      },
+      {
+        id: 13, deel: 2, title: "13. Woordenschatevolutie (blz. 119-126)",
+        short: "13. Woordenschatevolutie",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-blue-50/60 border border-blue-100 rounded-xl space-y-2">
+                <h4 class="font-bold text-brand-900 text-sm">Basisbegrippen</h4>
+                <p><strong>Neologisme:</strong> nieuw gevormd woord of nieuwe betekenis in een taal (taalcreativiteit).</p>
+                <p><strong>Inhoudswoorden (open woordklassen):</strong> zelfstandige naamwoorden, werkwoorden, bijvoeglijke naamwoorden, bijwoorden → hier komen voortdurend nieuwe woorden bij.<br/><strong>Functiewoorden (gesloten):</strong> lidwoorden, voorzetsels, voegwoorden → veranderen zelden.</p>
+                <p><strong>Betekenisverandering (blz. 125):</strong> <em>verruiming</em> (breder), <em>versmalling</em> (specifieker), <em>verschuiving</em> (andere betekenis) + <strong>Woordveld</strong> (groep woorden rond één thema).</p>
+                <p><strong>Directe vs. indirecte ontlening (leenvertaling):</strong> <em>computer</em> (direct overgenomen) vs. <em>wolkenkrabber / muismat</em> (letterlijk vertaald uit <em>skyscraper / mousepad</em>).</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                <h4 class="font-bold text-slate-900 text-sm mb-2">5 Redenen om Engelse woorden te gebruiken (blz. 124)</h4>
+                <ol class="list-decimal pl-4 space-y-1.5">
+                  <li><strong>Nieuw begrip / geen NL equivalent</strong> (bv. <em>smartphone, podcast</em>).</li>
+                  <li><strong>Bondigheid / taaleconomie</strong> (korter dan een NL omschrijving, bv. <em>deadline</em>).</li>
+                  <li><strong>Prestige / hip / modern</strong> klinken (bv. <em>sale, vibes</em>).</li>
+                  <li><strong>Eufemisme / verzachting</strong> (klinkt minder hard, bv. <em>outplacement, downsizing</em>).</li>
+                  <li><strong>Invloed van media, cultuur en wetenschap</strong> (Netflix, TikTok, muziek, IT).</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-800 font-bold">
+                  <tr><th class="p-2.5">Vreemde woorden</th><th class="p-2.5">Bastaardwoorden</th></tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-100">
+                  <tr><td class="p-2.5">Volledig overgenomen met buitenlandse spelling én uitspraak.</td><td class="p-2.5">Deels aangepast aan Nederlandse spelling, uitspraak of vervoeging.</td></tr>
+                  <tr><td class="p-2.5"><strong>Voorbeelden:</strong> <em>chauffeur, interview, cowboy, weekend</em></td><td class="p-2.5"><strong>Voorbeelden:</strong> <em>telefoon, kathedraal, fotograaf, computeren</em></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 14, deel: 2, title: "14. Taalredactie Deel 2 (blz. 159-166) & Griekse Mythologie",
+        short: "14. Taalredactie Deel 2 & Mythologie",
+        html: `
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-blue-50/60 border border-blue-100 rounded-xl space-y-1.5">
+                <h4 class="font-bold text-brand-900 text-sm">Volledige werkwoordspelling (NL &amp; EN)</h4>
+                <p><strong>o.t.t. / o.v.t. / voltooid deelwoord:</strong> gebruik <strong>'t kofschip (+ /(t)sj/)</strong> op de stam van de infinitief. Let op dubbele d/t in o.v.t. (<em>wij antwoorden → wij antwoordden</em>).</p>
+                <p><strong>Engelse v.d.:</strong> <em>gedownload, geüpgraded, gedeletet, getimed, ge-sms't, gechat, geracet, gesaved, geliket</em>.</p>
+                <p><strong>v.d. als bijvoeglijk naamwoord:</strong> zo kort mogelijk schrijven! <em>de verbrede weg, de vergrote foto, de gewitte muur, de verlichte straat</em>.</p>
+              </div>
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                <h4 class="font-bold text-slate-900 text-sm">Als/dan, Toen/als, Tussen-n, U/uw</h4>
+                <p>• <strong>Als / dan:</strong> gelijkheid (<em>even groot als</em>) vs. ongelijkheid/vergrotende trap (<em>groter/anders dan</em>).</p>
+                <p>• <strong>Toen / als:</strong> eenmalig verleden (<em>toen</em>) vs. heden, toekomst of herhaling (<em>als</em>).</p>
+                <p>• <strong>Tussen-n:</strong> hoofdregel = uitsluitend meervoud op -en → <strong>-n</strong> (<em>pannenkoek, hondenhok, boekenkast</em>). <strong>Zonder -n:</strong> ook meervoud op -s (<em>groentesoep</em>), uniek (<em>zonneschijn, maneschijn</em>), stofnaam (<em>rijstepap</em>), versterkend (<em>reuzeleuk, apetrots</em>).</p>
+                <p>• <strong>U / uw:</strong> <em>u</em> = persoonlijk vnw • <em>uw</em> = bezittelijk vnw (voor zn: <em>uw jas</em>).</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">Uitdrukkingen uit de Griekse mythologie (18 uitdrukkingen)</h4>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Achilleshiel:</strong> iemands enige zwakke plek</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Doos van Pandora:</strong> bron van alle ellende/rampen</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Paard van Troje:</strong> bedrieglijk geschenk dat ondergang brengt</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Sisyfusarbeid:</strong> zwaar, zinloos werk zonder einde</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Tantaluskwelling:</strong> iets begeerlijks vlakbij, maar onbereikbaar</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Zwaard van Damocles:</strong> voortdurend dreigend gevaar</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Odyssee:</strong> lange, avontuurlijke zwerftocht</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Draad van Ariadne:</strong> hulpmiddel om oplossing/uitweg te vinden</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Tussen Scylla en Charybdis:</strong> moeten kiezen tussen twee kwaden</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Titanenstrijd:</strong> gigantische strijd tussen twee reuzen/machten</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Twistappel / Appel van Eris:</strong> oorzaak van grote ruzie</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Nemesis:</strong> aartsvijand of onontkoombare straf</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Augiasstal:</strong> enorme verwaarloosde puinhoop</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Narcist:</strong> iemand die overdreven verliefd is op zichzelf</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Argusogen:</strong> zeer oplettend / achterdochtig kijken</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Stentorstem:</strong> enorm luide, krachtige stem</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Hoorn des overvloeds:</strong> symbool van rijkdom en overvloed</div>
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg"><strong>Op je lauweren rusten:</strong> na een succes niets meer doen</div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: ENORME EXAMETOETS (86 VRAGEN: 32 MC, 14 TF, 20 FILL, 4 MATCH, 16 OPEN)
+    // =========================================================================
+    const EXAM_QUESTIONS = [
+      // --- MEERKEUZEVRAGEN (32) ---
+      { id: "mc1", mod: 1, deel: 1, type: "mc", q: "Welk kenmerk hoort NIET typisch bij een kortverhaal?", opts: ["Beperkte omvang", "Meerdere complexe nevenintriges", "Eén hoofdpersonage in een beslissende fase", "Vaak een begin in medias res"], ans: 1, exp: "Een kortverhaal heeft juist maar één intrige en geen nevenintriges." },
+      { id: "mc2", mod: 1, deel: 1, type: "mc", q: "Welk motief staat centraal in de kortfilm L'Escale van Pieter De Cnudde?", opts: ["De sleutel", "De pen", "Het horloge", "De spiegel"], ans: 1, exp: "De pen is het centrale motief ('De pen is machtiger dan het zwaard')." },
+      { id: "mc3", mod: 1, deel: 1, type: "mc", q: "Welk camerastandpunt wordt typisch gebruikt tijdens een dialoog tussen twee personages?", opts: ["Vogelperspectief", "Big close-up", "Over-the-shouldershot", "Distant shot"], ans: 2, exp: "Bij een over-the-shouldershot kijk je over de schouder van het ene personage naar het andere." },
+      { id: "mc4", mod: 2, deel: 1, type: "mc", q: "Hoe werkt een vertigoshot (dollyzoom), bekend van Alfred Hitchcock?", opts: ["De camera draait 360 graden rond het personage", "De dolly rijdt achteruit terwijl de lens even snel inzoomt", "De camera zoomt snel uit terwijl het decor beweegt", "De camera valt in vogelperspectief naar beneden"], ans: 1, exp: "Door achteruit te rijden en tegelijk in te zoomen blijft het onderwerp even groot, maar vervormt de achtergrond duizelingwekkend." },
+      { id: "mc5", mod: 2, deel: 1, type: "mc", q: "Wie wordt beschouwd als de peetvader van de moderne title sequence?", opts: ["Friz Freleng", "Saul Bass", "Michael Moore", "Pieter De Cnudde"], ans: 1, exp: "Saul Bass ontwierp iconische title sequences (o.a. voor Hitchcocks Vertigo). Friz Freleng maakte de beroemdste voor The Pink Panther." },
+      { id: "mc6", mod: 2, deel: 1, type: "mc", q: "Welk filmproductiehuis stond vroeger vooral bekend om duistere horrorfilms zoals Dracula en Frankenstein?", opts: ["MGM", "Warner Bros", "Universal", "Pixar"], ans: 2, exp: "Universal maakte duistere horrorfilms; MGM stond voor glamour/spektakel en Warner Bros voor sociaal drama/misdaad." },
+      { id: "mc7", mod: 2, deel: 1, type: "mc", q: "Wat is een 'gaffer' op een filmset?", opts: ["De monteur", "De hoofdverantwoordelijke voor de belichting", "De regieassistent die de call sheet maakt", "De acteur die steeds hetzelfde type speelt"], ans: 1, exp: "De gaffer is het hoofd van de belichting." },
+      { id: "mc8", mod: 2, deel: 1, type: "mc", q: "Welk type openingsscène zien we in Forrest Gump (het zwevende pluimpje)?", opts: ["Actie-opening", "Personage-opening", "Thema-opening", "Situatie-opening"], ans: 2, exp: "Het pluimpje symboliseert het thema van de film: reizen en toeval." },
+      { id: "mc9", mod: 3, deel: 1, type: "mc", q: "In welke vaste tekststructuur stel je de vragen 'Wat zijn de criteria?' en 'Wat zijn de voor- en nadelen?'", opts: ["Probleemstructuur", "Evaluatiestructuur", "Onderzoeksstructuur", "Maatregelstructuur"], ans: 1, exp: "Criteria, voor- en nadelen en een eindoordeel horen bij de evaluatiestructuur." },
+      { id: "mc10", mod: 3, deel: 1, type: "mc", q: "Welk tekstverband drukt het signaalwoord 'ofschoon' uit?", opts: ["Oorzaak-gevolg", "Voorwaarde", "Relativering / toegeving", "Doel"], ans: 2, exp: "'Ofschoon' (net als 'hoewel') drukt een toegeving of relativering uit." },
+      { id: "mc11", mod: 4, deel: 1, type: "mc", q: "Sinds welk jaar legt de Nederlandse Taalunie de officiële spelling vast?", opts: ["1954", "1980", "1995", "2005"], ans: 1, exp: "Sinds 1980 is de Nederlandse Taalunie bevoegd voor de officiële spelling." },
+      { id: "mc12", mod: 4, deel: 1, type: "mc", q: "Welk spellingsprincipe verklaart waarom we 'paard' met een -d schrijven?", opts: ["Beginsel van de standaarduitspraak", "Regel van gelijkvormigheid (morfologie)", "Regel van analogie (morfologie)", "Beginsel van de etymologie"], ans: 1, exp: "Door het meervoud 'paarden' schrijven we ook in het enkelvoud een -d (gelijkvormigheid)." },
+      { id: "mc13", mod: 4, deel: 1, type: "mc", q: "Welke schrijfwijze is volledig juist volgens de analogiestrategie?", opts: ["de Renaissance en een fles Bordeaux", "de renaissance en een fles bordeaux", "de Renaissance en een fles bordeaux", "de renaissance en een fles Bordeaux"], ans: 1, exp: "Stijlperiodes (de renaissance) en producten genoemd naar een streek (een fles bordeaux) krijgen een kleine letter." },
+      { id: "mc14", mod: 5, deel: 1, type: "mc", q: "Welke graphic organizer is het meest geschikt om de stappen en ja/nee-beslissingen van een TikTok-uploadcheck weer te geven?", opts: ["Feitenketting", "Tabelschema", "Flowchart / stroomschema", "Waaierschema"], ans: 2, exp: "Een flowchart of stroomschema is ideaal voor processen met ja/nee-beslissingen." },
+      { id: "mc15", mod: 6, deel: 1, type: "mc", q: "Welke van deze vier hoort NIET bij de 4 eisen van effectieve en efficiënte communicatie?", opts: ["Begrijpelijk", "Aantrekkelijk", "Gepast", "Uitvoerig"], ans: 3, exp: "De 4 eisen zijn: begrijpelijk, aantrekkelijk, gepast en correct." },
+      { id: "mc16", mod: 6, deel: 1, type: "mc", q: "Welke zin is volledig correct volgens de taaladviezen uit blz. 48-49?", opts: ["De brunch start om 13h30, vermeldt uw naam.", "De brunch start om 13.30 uur, vermeld uw naam.", "De brunch start om 13.30u, vermeld u naam.", "De brunch start om 13h30, vermeld uw naam."], ans: 1, exp: "Het is '13.30 uur' (met punt en 'uur') en de gebiedende wijs 'vermeld' krijgt nooit een -t." },
+      { id: "mc17", mod: 7, deel: 1, type: "mc", q: "Wat zijn de 3 T's in de Drie-eenheid der Grammatica van Peter-Arno Coppen?", opts: ["Taalnorm, Taalwerkelijkheid, Taalgevoel", "Taalregels, Taalgeschiedenis, Taalgebruik", "Taalkunde, Taalnorm, Taalverandering", "Taalgevoel, Taalonderwijs, Taalwerkelijkheid"], ans: 0, exp: "De 3 T's zijn Taalnorm, Taalwerkelijkheid en Taalgevoel." },
+      { id: "mc18", mod: 7, deel: 1, type: "mc", q: "Welk woord is een porte-manteauwoord (blend) en GEEN contaminatie?", opts: ["optelefoneren", "zich verexcuseren", "conculega", "kost duur"], ans: 2, exp: "'Conculega' (concurrent + collega) is een bewuste, creatieve blend. De andere drie zijn contaminaties (taalfouten)." },
+      { id: "mc19", mod: 7, deel: 1, type: "mc", q: "Waarom stelde Pieter in Utrecht een omwegvraag over de staatsschuld van België en Nederland?", opts: ["Om de economische kennis van studenten te testen", "Om onbewust taalgebruik (groter dan/als) uit te lokken", "Om te bewijzen dat Vlamingen beter rekenen", "Om het verschil tussen België en Nederland te benadrukken"], ans: 1, exp: "Met een omwegvraag letten sprekers op de inhoud en gebruiken ze onbewust hun natuurlijke taal (taalwerkelijkheid)." },
+      { id: "mc20", mod: 8, deel: 1, type: "mc", q: "Wat was het hoofddoel van Jacob van Maerlant met Der Naturen Bloeme?", opts: ["Enkel ontspannen (daghcortinghe)", "Informeren (nutscap ende waer)", "Koning Arthur verheerlijken", "De kerk bekritiseren"], ans: 1, exp: "Zijn hoofddoel was informeren ('nutscap ende waer'); ontspannen ('daghcortinghe') was ondergeschikt." },
+      { id: "mc21", mod: 8, deel: 1, type: "mc", q: "Op wiens Latijnse werk was Der Naturen Bloeme eigenlijk gebaseerd?", opts: ["Albertus Magnus", "Thomas van Cantimpré", "Balthasar Huydecoper", "Joost van den Vondel"], ans: 1, exp: "Maerlant dacht dat het van Albertus Magnus was, maar het was van diens leerling Thomas van Cantimpré." },
+      { id: "mc22", mod: 9, deel: 1, type: "mc", q: "Wat betekent het academische woord 'in weerwil van'?", opts: ["Dankzij", "Ondanks", "In plaats van", "Met behulp van"], ans: 1, exp: "'In weerwil van' betekent 'ondanks'." },
+      { id: "mc23", mod: 9, deel: 1, type: "mc", q: "Wat betekent 'er bekaaid vanaf komen'?", opts: ["Er rijk van worden", "Er slecht uitkomen / nadeel ondervinden", "Met de eer gaan strijken", "Het probleem negeren"], ans: 1, exp: "'Er bekaaid vanaf komen' betekent er slecht van afkomen." },
+      { id: "mc24", mod: 10, deel: 2, type: "mc", q: "Welk type argument wordt gebruikt in: 'Volgens taalkundige Jan Stroop zal de regel vanzelf verdwijnen'?", opts: ["Emotioneel argument", "Autoriteitsargument", "Ervaringsargument", "Moreel argument"], ans: 1, exp: "Verwijzen naar een deskundige of expert is een autoriteitsargument." },
+      { id: "mc25", mod: 10, deel: 2, type: "mc", q: "Welk woordpaar illustreert het best een verschil in connotatie (gevoelswaarde) bij gelijkaardige denotatie?", opts: ["fiets / auto", "slank / mager", "hond / kat", "boek / schrift"], ans: 1, exp: "'Slank' heeft een positieve connotatie, terwijl 'mager' eerder een negatieve connotatie heeft." },
+      { id: "mc26", mod: 11, deel: 2, type: "mc", q: "Wat is een typisch kenmerk van 'zacht nieuws'?", opts: ["Dringend en actueel politiek nieuws", "Omgekeerde piramide en strikt zakelijke toon", "Verhalend, minder tijdsgebonden, focus op human interest", "Enkel economische cijfers en beurskoersen"], ans: 2, exp: "Zacht nieuws is minder urgent, vaak verhalend en gericht op menselijke verhalen (human interest)." },
+      { id: "mc27", mod: 12, deel: 2, type: "mc", q: "Welke schuilnaam gebruikt koning Karel in Karel ende Elegast?", opts: ["Eggeric", "Adelbrecht", "Gringolet", "Roges"], ans: 1, exp: "Karel noemt zich Adelbrecht wanneer hij incognito met Elegast op pad gaat." },
+      { id: "mc28", mod: 12, deel: 2, type: "mc", q: "Welke eigenschap van de voorhoofse ridder toont Elegast wanneer hij weigert bij de koning te stelen?", opts: ["Hoofse liefde", "Feodale trouw", "Magische kracht", "Angst voor straf"], ans: 1, exp: "Ondanks zijn verbanning blijft Elegast onvoorwaardelijk trouw aan zijn leenheer (feodale trouw)." },
+      { id: "mc29", mod: 12, deel: 2, type: "mc", q: "Wie helpt Walewein bij het bevrijden van prinses Ysabele?", opts: ["Koning Wonder", "De sprekende vos Roges", "Koning Amoraen", "Elegast"], ans: 1, exp: "De betoverde, sprekende vos Roges helpt Walewein tijdens zijn queeste." },
+      { id: "mc30", mod: 13, deel: 2, type: "mc", q: "Welk woord is een indirecte ontlening (leenvertaling) uit het Engels?", opts: ["computer", "weekend", "wolkenkrabber", "chauffeur"], ans: 2, exp: "'Wolkenkrabber' is letterlijk vertaald uit het Engelse 'skyscraper' (leenvertaling)." },
+      { id: "mc31", mod: 13, deel: 2, type: "mc", q: "Welk woord is een bastaardwoord (en geen vreemd woord)?", opts: ["cowboy", "interview", "telefoon", "chauffeur"], ans: 2, exp: "'Telefoon' is aangepast aan de Nederlandse spelling en uitspraak (bastaardwoord)." },
+      { id: "mc32", mod: 14, deel: 2, type: "mc", q: "Welke uitdrukking uit de Griekse mythologie betekent 'moeten kiezen tussen twee kwaden'?", opts: ["Een draad van Ariadne", "Tussen Scylla en Charybdis", "Het zwaard van Damocles", "Op je lauweren rusten"], ans: 1, exp: "Tussen Scylla en Charybdis zitten betekent voor een onmogelijke keuze tussen twee kwaden staan." },
+
+      // --- WAAR / NIET WAAR (14) ---
+      { id: "tf1", mod: 1, deel: 1, type: "tf", q: "Bij kikvorsperspectief staat de camera hoger dan het onderwerp, waardoor het onderwerp klein en kwetsbaar lijkt.", ans: false, exp: "Niet waar! Dat is vogelperspectief. Bij kikvorsperspectief staat de camera laag en lijkt het onderwerp groot/machtig." },
+      { id: "tf2", mod: 2, deel: 1, type: "tf", q: "Een zoom is een optische beweging van de lens waarbij de camera zelf niet fysiek verplaatst wordt.", ans: true, exp: "Waar! Een zoom is een 'optische travel' via een lens met variabele brandpuntsafstand." },
+      { id: "tf3", mod: 2, deel: 1, type: "tf", q: "Een 'cold open' (pre-credits) is een scène die pas helemaal na de aftiteling van de film komt.", ans: false, exp: "Niet waar! Een cold open is een scène vóór de begintitels (opening credits), zoals in Bowling for Columbine." },
+      { id: "tf4", mod: 3, deel: 1, type: "tf", q: "In langere teksten komen vaak gemengde vaste tekststructuren voor waarbij deelvragen niet in vaste volgorde staan.", ans: true, exp: "Waar! In authentieke, langere teksten lopen tekststructuren vaak door elkaar." },
+      { id: "tf5", mod: 4, deel: 1, type: "tf", q: "Het woord 'hij wordt' krijgt een -t op basis van de regel van analogie (net als 'hij loopt').", ans: true, exp: "Waar! Dat is de regel van analogie binnen het beginsel van de morfologie." },
+      { id: "tf6", mod: 6, deel: 1, type: "tf", q: "'Ten slotte' (los) betekent 'immers', terwijl 'tenslotte' (aaneen) gebruikt wordt aan het einde van een opsomming.", ans: false, exp: "Niet waar! Het is precies omgekeerd: 'ten slotte' = einde opsomming, 'tenslotte' = immers." },
+      { id: "tf7", mod: 7, deel: 1, type: "tf", q: "Balthasar Huydecoper was een 18e-eeuwse taalkundige met een sterk normatieve kijk op taal.", ans: true, exp: "Waar! Hij legde strenge regels op (zoals 'groter dan') op basis van 17e-eeuwse schrijvers als Vondel." },
+      { id: "tf8", mod: 8, deel: 1, type: "tf", q: "Jacob van Maerlant schreef Der Naturen Bloeme voor de arme boerenbevolking.", ans: false, exp: "Niet waar! Zijn doelgroep was de rijke burgerij (en hij leefde dankzij mecenassen/sponsors)." },
+      { id: "tf9", mod: 9, deel: 1, type: "tf", q: "Het bijvoeglijk naamwoord 'kritiek' betekent 'scherp oordelend', terwijl 'kritisch' betekent 'ernstig of gevaarlijk'.", ans: false, exp: "Niet waar! Het is omgekeerd: 'kritieke toestand' (ernstig/gevaarlijk) vs. 'kritische analyse' (oordelend)." },
+      { id: "tf10", mod: 10, deel: 2, type: "tf", q: "Een lingua franca is een internationale voertaal die gebruikt wordt tussen sprekers met verschillende moedertalen.", ans: true, exp: "Waar! Vroeger was dat het Latijn, vandaag is dat het Engels." },
+      { id: "tf11", mod: 11, deel: 2, type: "tf", q: "Humaninterestjournalistiek wil een groot of abstract thema tastbaar maken via persoonlijke verhalen en emoties.", ans: true, exp: "Waar! Het wekt empathie op en betrekt het publiek." },
+      { id: "tf12", mod: 12, deel: 2, type: "tf", q: "In Karel ende Elegast speelt de vrouw (de zus van Karel) een leidende, hooggeplaatste en heldhaftige rol.", ans: false, exp: "Niet waar! Ze blijft naamloos en wordt geslagen door Eggeric — typisch voor de ondergeschikte rol van de vrouw in een voorhoofse Karelroman." },
+      { id: "tf13", mod: 13, deel: 2, type: "tf", q: "Lidwoorden, voorzetsels en voegwoorden behoren tot de open woordklassen (inhoudswoorden).", ans: false, exp: "Niet waar! Dat zijn functiewoorden (gesloten woordklassen). Zelfstandige naamwoorden, werkwoorden e.d. zijn inhoudswoorden." },
+      { id: "tf14", mod: 14, deel: 2, type: "tf", q: "In 'zonneschijn' schrijven we geen tussen-n omdat de zon uniek is.", ans: true, exp: "Waar! Unieke zaken (zonneschijn, maneschijn) krijgen geen tussen-n." },
+
+      // --- INVUL- & SPELLINGVRAGEN (20) ---
+      { id: "fill1", mod: 9, deel: 1, type: "fill", q: "Vul de juiste vorm (o.t.t.) in: Mijn vader __________ (barbecueën) elke zondag.", ans: ["barbecuet"], exp: "Stam (barbecue) + t = barbecuet." },
+      { id: "fill2", mod: 14, deel: 2, type: "fill", q: "Vul het voltooid deelwoord in: Heb jij je telefoon al __________ (upgraden)?", ans: ["geüpgraded"], exp: "Met trema op de u (klinkerbotsing) en -d op het einde ('d' zit niet in 't kofschip): geüpgraded." },
+      { id: "fill3", mod: 14, deel: 2, type: "fill", q: "Vul het voltooid deelwoord in: Ze heeft per ongeluk haar bestand __________ (deleten).", ans: ["gedeletet"], exp: "Engelse stam 'delete' eindigt op t-klank (in 't kofschip), dus +t: gedeletet." },
+      { id: "fill4", mod: 14, deel: 2, type: "fill", q: "Vul het voltooid deelwoord in: De coach heeft mijn sprint nauwkeurig __________ (timen).", ans: ["getimed"], exp: "De m-klank zit niet in 't kofschip, dus +d: getimed." },
+      { id: "fill5", mod: 14, deel: 2, type: "fill", q: "Vul het voltooid deelwoord als bijvoeglijk naamwoord in: De __________ (vergroten) foto hangt aan de muur.", ans: ["vergrote"], exp: "Voltooid deelwoord als bijvoeglijk naamwoord zo kort mogelijk: vergrote (niet vergrootte!)." },
+      { id: "fill6", mod: 14, deel: 2, type: "fill", q: "Vul het voltooid deelwoord in: Ik heb hem gisteren nog __________ (sms'en).", ans: ["ge-sms't"], exp: "Afkorting met koppelteken na 'ge' en apostrof voor de -t: ge-sms't." },
+      { id: "fill7", mod: 9, deel: 1, type: "fill", q: "Slaan of slagen? Vul de juiste o.v.t. in: Zij __________ (slagen) erin om op tijd te komen.", ans: ["slaagde"], exp: "Slagen (lukken) is zwak: slaagde." },
+      { id: "fill8", mod: 9, deel: 1, type: "fill", q: "Slaan of slagen? Vul het juiste voltooid deelwoord in: De werknemer werd vorige week __________ (ontslaan).", ans: ["ontslagen"], exp: "Ontslaan → ontsloeg → ontslagen." },
+      { id: "fill9", mod: 14, deel: 2, type: "fill", q: "Als of dan? Mijn broer is veel groter __________ ik.", ans: ["dan"], exp: "Na een vergrotende trap (groter) gebruiken we 'dan'." },
+      { id: "fill10", mod: 14, deel: 2, type: "fill", q: "Toen of als? __________ ik gisteren thuiskwam, regende het pijpenstelen.", ans: ["toen"], exp: "Eenmalige gebeurtenis in het verleden → Toen." },
+      { id: "fill11", mod: 14, deel: 2, type: "fill", q: "U of uw? Kunt u __________ identiteitskaart even tonen?", ans: ["uw"], exp: "Bezittelijk voornaamwoord voor een zelfstandig naamwoord → uw." },
+      { id: "fill12", mod: 14, deel: 2, type: "fill", q: "Met of zonder tussen-n? Ik bak vanavond een lekkere __________ (pan + koek).", ans: ["pannenkoek"], exp: "'Pan' heeft uitsluitend meervoud op -en (pannen) → met tussen-n: pannenkoek." },
+      { id: "fill13", mod: 14, deel: 2, type: "fill", q: "Met of zonder tussen-n? Mijn oma maakt de beste __________ (groente + soep).", ans: ["groentesoep"], exp: "'Groente' heeft ook een meervoud op -s (groentes) → zonder tussen-n: groentesoep." },
+      { id: "fill14", mod: 14, deel: 2, type: "fill", q: "Met of zonder tussen-n? Hij is __________ (aap + trots) op zijn mooie examenresultaat.", ans: ["apetrots"], exp: "Versterkend eerste deel (zoals reuzeleuk, apetrots) → zonder tussen-n." },
+      { id: "fill15", mod: 9, deel: 1, type: "fill", q: "Kritiek of kritisch? De patiënt ligt in __________ toestand op intensieve zorg.", ans: ["kritieke"], exp: "Ernstig/gevaarlijk = kritieke toestand." },
+      { id: "fill16", mod: 9, deel: 1, type: "fill", q: "Te veel of teveel? Er is een __________ aan plastic in de oceanen.", ans: ["teveel"], exp: "Met een lidwoord ('een') is het een zelfstandig naamwoord (overschot): teveel." },
+      { id: "fill17", mod: 4, deel: 1, type: "fill", q: "Hoofdletters (analogie: de Tweede Wereldoorlog): In 1302 vond de __________ (guldensporenslag) plaats.", ans: ["Guldensporenslag"], exp: "Historische gebeurtenissen krijgen een hoofdletter: Guldensporenslag." },
+      { id: "fill18", mod: 4, deel: 1, type: "fill", q: "Hoofdletters (analogie: West-Vlaams): Hij spreekt vloeiend een __________ (oost-europees) dialect.", ans: ["Oost-Europees"], exp: "Windrichting + aardrijkskundige naam: beide met hoofdletter en koppelteken (Oost-Europees)." },
+      { id: "fill19", mod: 9, deel: 1, type: "fill", q: "Inprentwoord: Het bedrijf vroeg gisteren het __________ (faillissement / failisement) aan.", ans: ["faillissement"], exp: "Correcte spelling: faillissement (dubbele l, dubbele s)." },
+      { id: "fill20", mod: 9, deel: 1, type: "fill", q: "Inprentwoord: De brandweer kwam __________ (onmiddellijk / onmiddelijk) ter plaatse.", ans: ["onmiddellijk"], exp: "Correcte spelling: onmiddellijk (dubbele d, dubbele l)." },
+
+      // --- KOPPELVRAGEN (4 BLOKKEN = 28 KOPPELINGEN) ---
+      {
+        id: "match1", mod: 2, deel: 1, type: "match",
+        q: "Koppelblok 1 — Filmterminologie: Koppel elke filmterm aan de juiste definitie.",
+        pairs: [
+          { left: "Storyboard", right: "Getekend stripverhaal van alle geplande shots" },
+          { left: "Call sheet", right: "Dagplanning voor cast en crew op de set" },
+          { left: "Morphing", right: "Effect waarbij één beeld vloeiend overgaat in een ander" },
+          { left: "Tagline", right: "Pakkende reclameslogan op een filmposter" },
+          { left: "Typecasting", right: "Acteur steeds voor hetzelfde soort rollen casten" },
+          { left: "Cutter / Editor", right: "Monteur die shots samenvoegt tot de definitieve film" },
+          { left: "Voice-over", right: "Stem die je hoort zonder dat de spreker in beeld praat" },
+          { left: "Chroma key", right: "Filmen voor blauw/groen scherm om achtergrond te vervangen" }
+        ]
+      },
+      {
+        id: "match2", mod: 3, deel: 1, type: "match",
+        q: "Koppelblok 2 — Vaste tekststructuren: Koppel elke structuur aan haar kenmerkende deelvraag.",
+        pairs: [
+          { left: "Probleemstructuur", right: "Wat zijn de oorzaken, gevolgen en mogelijke oplossingen?" },
+          { left: "Evaluatiestructuur", right: "Wat zijn de criteria, voor- en nadelen en het eindoordeel?" },
+          { left: "Onderzoeksstructuur", right: "Wat is de hypothese, methode en wat zijn de resultaten?" },
+          { left: "Ontwikkelingsstructuur", right: "Hoe was het vroeger, hoe is het nu en wat brengt de toekomst?" },
+          { left: "Handelingsstructuur", right: "Wat heb je nodig en welke stappen voer je in welke volgorde uit?" },
+          { left: "Maatregelstructuur", right: "Welke ingreep wordt genomen en wat zijn de verwachte effecten?" }
+        ]
+      },
+      {
+        id: "match3", mod: 14, deel: 2, type: "match",
+        q: "Koppelblok 3 — Griekse mythologie: Koppel elke uitdrukking aan de juiste betekenis.",
+        pairs: [
+          { left: "Achilleshiel", right: "Iemands enige zwakke plek" },
+          { left: "Sisyfusarbeid", right: "Zwaar, zinloos werk zonder einde" },
+          { left: "Tantaluskwelling", right: "Iets begeerlijks vlakbij maar onbereikbaar" },
+          { left: "Zwaard van Damocles", right: "Voortdurend dreigend gevaar" },
+          { left: "Draad van Ariadne", right: "Hulpmiddel om een uitweg of oplossing te vinden" },
+          { left: "Augiasstal", right: "Enorme verwaarloosde puinhoop" },
+          { left: "Paard van Troje", right: "Bedrieglijk geschenk dat ondergang brengt" },
+          { left: "Doos van Pandora", right: "Bron van alle ellende en rampen" }
+        ]
+      },
+      {
+        id: "match4", mod: 13, deel: 2, type: "match",
+        q: "Koppelblok 4 — Taalkunde & Woordenschatevolutie: Koppel elk begrip aan de juiste uitleg.",
+        pairs: [
+          { left: "Contaminatie", right: "Onbewuste vermenging van twee uitdrukkingen (taalfout)" },
+          { left: "Porte-manteauwoord", right: "Bewuste, creatieve versmelting tot één nieuw woord (bv. brunch)" },
+          { left: "Leenvertaling", right: "Indirecte ontlening door letterlijke vertaling (bv. wolkenkrabber)" },
+          { left: "Bastaardwoord", right: "Leenwoord aangepast aan NL spelling/uitspraak (bv. telefoon)" },
+          { left: "Connotatie", right: "Positieve, neutrale of negatieve gevoelswaarde van een woord" },
+          { left: "Lingua franca", right: "Internationale voertaal tussen verschillende moedertalen" }
+        ]
+      },
+
+      // --- OPEN VRAGEN MET AI-BEOORDELAAR (16) ---
+      {
+        id: "open1", mod: 7, deel: 1, type: "open",
+        q: "Leg het verschil uit tussen normatieve taalkunde en descriptieve taalkunde.",
+        concepts: [
+          { label: "Normatief = voorschrijvend (regels/goed-fout)", kw: ["normatief", "voorschrij", "regels", "hoort", "goed", "fout", "streng"] },
+          { label: "Descriptief = beschrijvend (neutraal/echt gebruik)", kw: ["descriptief", "beschrij", "neutraal", "echt", "werkelijk", "oordeel"] }
+        ],
+        model: "Normatieve taalkunde schrijft voor hoe taal hoort te zijn en oordeelt in termen van goed of fout (strenge regels). Descriptieve taalkunde beschrijft neutraal en wetenschappelijk hoe mensen taal in werkelijkheid gebruiken, zonder te oordelen."
+      },
+      {
+        id: "open2", mod: 7, deel: 1, type: "open",
+        q: "Wie was Balthasar Huydecoper en waarom is hij bekend in het debat rond 'groter dan/als'?",
+        concepts: [
+          { label: "18e-eeuwse Nederlandse taalkundige", kw: ["18e", "achttiende", "taalkundig", "nederland"] },
+          { label: "Strenge regel 'groter dan' gebaseerd op 17e eeuw / Vondel", kw: ["vondel", "17e", "zeventiende", "groter dan", "streng", "normatief"] },
+          { label: "Angst voor taalverloedering", kw: ["verloeder", "angst", "zuiver", "bederf"] }
+        ],
+        model: "Balthasar Huydecoper was een 18e-eeuwse Nederlandse taalkundige die vanuit angst voor taalverloedering strenge, normatieve regels oplegde (zoals 'groter dan' in plaats van 'als'), gebaseerd op 17e-eeuwse teksten zoals die van Vondel."
+      },
+      {
+        id: "open3", mod: 12, deel: 2, type: "open",
+        q: "Noem drie duidelijke verschillen tussen een Karelroman (voorhoofs) en een Arthurroman (hoofs).",
+        concepts: [
+          { label: "Koning (Karel de Grote vs. Arthur)", kw: ["karel", "arthur"] },
+          { label: "Sfeer/magie (realistisch/rauw vs. sprookjesachtig/magie)", kw: ["magie", "sprookje", "realistisch", "rauw", "fantasie"] },
+          { label: "Rol van de vrouw (ondergeschikt/object vs. vereerd/hoog)", kw: ["vrouw", "ondergeschikt", "vereer", "hoofs", "liefde"] },
+          { label: "Ridderideaal/thema (trouw/kracht vs. queeste/hoffelijk)", kw: ["trouw", "feodaal", "queeste", "hoffelijk", "kracht"] }
+        ],
+        model: "1. Centrale koning: Karel de Grote (historisch) vs. Koning Arthur (legendarisch). 2. Sfeer: rauw en realistisch vs. sprookjesachtig en magisch. 3. Rol van de vrouw: ondergeschikt/naamloos object vs. hooggeplaatst en vereerd. 4. Thema: feodale trouw en strijd vs. queeste en hoofse liefde."
+      },
+      {
+        id: "open4", mod: 12, deel: 2, type: "open",
+        q: "Hoe bewijst Elegast het moordcomplot van Eggeric in Karel ende Elegast, en wat zegt deze scène over de rol van de vrouw?",
+        concepts: [
+          { label: "Eggeric slaat zijn vrouw (zus van Karel) een bloedneus", kw: ["slaat", "bloedneus", "neus", "bloed", "zus"] },
+          { label: "Elegast vangt het bloed op als bewijs", kw: ["vangt", "opvang", "bewijs", "handschoen"] },
+          { label: "Vrouw = naamloos / ondergeschikt / object (voorhoofs)", kw: ["naamloos", "ondergeschikt", "object", "onbelangrijk", "voorhoofs"] }
+        ],
+        model: "Wanneer Eggeric zijn vrouw (de zus van Karel) een bloedneus slaat na hun ruzie over het moordcomplot, vangt Elegast het bloed op als bewijs om het later aan het hof te tonen. Dat de vrouw naamloos blijft en geslagen wordt, toont haar ondergeschikte rol als object in de voorhoofse Karelroman."
+      },
+      {
+        id: "open5", mod: 12, deel: 2, type: "open",
+        q: "Pas de cirkelstructuur (A-B-C-B-A) kort toe op Walewein en het zwevende schaakbord.",
+        concepts: [
+          { label: "Start/einde aan het hof van Arthur (A)", kw: ["arthur", "hof", "schaakbord"] },
+          { label: "Tussenstations: Koning Wonder & Koning Amoraen (B)", kw: ["wonder", "amoraen", "zwaard"] },
+          { label: "Keerpunt: Koning Assentijn / prinses Ysabele (C)", kw: ["assentijn", "ysabele", "roges", "vos"] }
+        ],
+        model: "A: Walewein vertrekt aan het hof van Arthur achter het zwevende schaakbord. B: Hij reist via Koning Wonder en Koning Amoraen (kettingqueeste voor het Zwaard met de Twee Ringen). C: Keerpunt bij Koning Assentijn waar hij met hulp van vos Roges prinses Ysabele bevrijdt. B: Op de terugweg ruilt hij bij Wonder het zwaard voor het schaakbord. A: Hij keert terug naar het hof van Arthur."
+      },
+      {
+        id: "open6", mod: 13, deel: 2, type: "open",
+        q: "Geef drie redenen waarom Nederlandstaligen Engelse woorden gebruiken in het Nederlands.",
+        concepts: [
+          { label: "Nieuw begrip / geen NL equivalent", kw: ["nieuw", "equivalent", "geen nederlands", "bestaat niet"] },
+          { label: "Bondigheid / taaleconomie", kw: ["kort", "bondig", "economie", "makkelijk"] },
+          { label: "Prestige / hip / modern", kw: ["hip", "cool", "modern", "prestige", "stoer"] },
+          { label: "Eufemisme / media & cultuur", kw: ["eufemisme", "verzacht", "media", "film", "internet", "wetenschap"] }
+        ],
+        model: "1. Voor een nieuw begrip waarvoor geen Nederlands equivalent bestaat (bv. podcast). 2. Bondigheid/taaleconomie (korter dan een NL omschrijving). 3. Prestige / hip en modern klinken. (Ook juist: eufemisme/verzachting, of invloed van media, cultuur en wetenschap.)"
+      },
+      {
+        id: "open7", mod: 8, deel: 1, type: "open",
+        q: "Waarom wordt Jacob van Maerlant de grondlegger van de didactische literatuur én voorloper van de literaire non-fictie genoemd?",
+        concepts: [
+          { label: "Didactisch / leerzaam / informeren (nutscap ende waer)", kw: ["didactisch", "leer", "informe", "nutscap", "kennis", "encyclopedie"] },
+          { label: "Waargebeurde feiten levendig/literair brengen (op rijm)", kw: ["feit", "waargebeurd", "literair", "rijm", "non-fictie", "mak"] }
+        ],
+        model: "Hij schreef leerzame werken met als hoofddoel informeren ('nutscap ende waer'), zoals de natuurencyclopedie Der Naturen Bloeme (didactische literatuur). Omdat hij waargebeurde feiten op een levendige, literaire manier (op gepaard rijm) bracht, geldt hij ook als voorloper van de literaire non-fictie."
+      },
+      {
+        id: "open8", mod: 4, deel: 1, type: "open",
+        q: "Noem en leg kort de 3 spellingsprincipes van het Nederlands uit met telkens een voorbeeld.",
+        concepts: [
+          { label: "Standaarduitspraak (bv. ballon, buiten)", kw: ["uitspraak", "standaard", "dialect", "ballon"] },
+          { label: "Morfologie: gelijkvormigheid (paard) & analogie (hij wordt)", kw: ["morfolog", "gelijkvormig", "analogie", "paard", "wordt"] },
+          { label: "Etymologie / herkomst (bv. ij/ei, au/ou, thuis)", kw: ["etymolog", "herkomst", "oud", "thuis", "stijl", "rauw"] }
+        ],
+        model: "1. Beginsel van de standaarduitspraak: spellen volgens standaardtaal, niet dialect (bv. ballon). 2. Beginsel van de morfologie: gelijkvormigheid (paard door paarden) en analogie (hij wordt zoals hij loopt). 3. Beginsel van de etymologie: herkomst/oudere spelling (bv. thuis, stijl/steil, rauw/rouw)."
+      },
+      {
+        id: "open9", mod: 7, deel: 1, type: "open",
+        q: "Wat is het verschil tussen een contaminatie en een porte-manteauwoord? Geef van elk één voorbeeld.",
+        concepts: [
+          { label: "Contaminatie = onbewuste taalfout (bv. optelefoneren, kost duur)", kw: ["contaminatie", "fout", "onbewust", "optelefoneren", "kost duur", "verexcuseren"] },
+          { label: "Porte-manteau = bewuste creatieve blend (bv. brunch, conculega, glamping)", kw: ["porte-manteau", "blend", "kofferwoord", "bewust", "creatief", "brunch", "conculega", "glamping", "infotainment"] }
+        ],
+        model: "Een contaminatie is een onbewuste taalfout waarbij twee uitdrukkingen vermengd raken (bv. 'optelefoneren' of 'kost duur'). Een porte-manteauwoord (blend) is een bewuste, creatieve versmelting van twee woorden tot één nieuw woord (bv. 'brunch' of 'conculega')."
+      },
+      {
+        id: "open10", mod: 6, deel: 1, type: "open",
+        q: "Noem de 4 eisen waaraan effectieve en efficiënte communicatie moet voldoen.",
+        concepts: [
+          { label: "Begrijpelijk / duidelijk", kw: ["begrijp", "duidelijk"] },
+          { label: "Aantrekkelijk", kw: ["aantrekkelijk", "boeiend", "verzorgd"] },
+          { label: "Gepast", kw: ["gepast", "doelpubliek", "register"] },
+          { label: "Correct", kw: ["correct", "foutloos"] }
+        ],
+        model: "Effectieve en efficiënte communicatie moet 1. begrijpelijk/duidelijk, 2. aantrekkelijk, 3. gepast en 4. correct zijn."
+      },
+      {
+        id: "open11", mod: 11, deel: 2, type: "open",
+        q: "Leg het verschil uit tussen hard nieuws en zacht nieuws, en verklaar hoe humaninterestjournalistiek daarbij aansluit.",
+        concepts: [
+          { label: "Hard nieuws = urgent, zakelijk, politiek/rampen", kw: ["hard", "urgent", "actueel", "zakelijk", "politiek", "ramp"] },
+          { label: "Zacht nieuws = minder dringend, verhalend, emotie/lifestyle", kw: ["zacht", "verhalend", "achtergrond", "emotie", "lifestyle"] },
+          { label: "Human interest = menselijke kant / empathie opwekken", kw: ["human interest", "menselijk", "empathie", "persoonlijk", "getuigenis"] }
+        ],
+        model: "Hard nieuws is dringend, actueel en zakelijk (bv. politiek, rampen). Zacht nieuws is minder tijdsgebonden, verhalend en sfeervol (bv. cultuur, lifestyle). Humaninterestjournalistiek sluit aan bij zacht nieuws door te focussen op de menselijke kant en persoonlijke getuigenissen om empathie op te wekken."
+      },
+      {
+        id: "open12", mod: 2, deel: 1, type: "open",
+        q: "Leg uit hoe een vertigoshot (dollyzoom) technisch wordt gemaakt en welk effect het creëert.",
+        concepts: [
+          { label: "Camera/dolly rijdt achteruit (travel)", kw: ["achteruit", "dolly", "travel", "rijdt"] },
+          { label: "Lens zoomt tegelijk even snel in", kw: ["zoom", "inzoom", "lens"] },
+          { label: "Duizelingwekkend effect / onderwerp blijft even groot", kw: ["duizel", "gelijk", "grootte", "vervorm", "spanning"] }
+        ],
+        model: "Bij een vertigoshot rijdt de camera op een dolly achteruit terwijl de lens even snel inzoomt. Daardoor blijft het onderwerp op gelijke grootte in beeld, maar vervormt de achtergrond, wat een duizelingwekkend of beklemmend effect geeft."
+      },
+      {
+        id: "open13", mod: 10, deel: 2, type: "open",
+        q: "Leg het verschil uit tussen denotatie en connotatie aan de hand van een zelfgekozen voorbeeld.",
+        concepts: [
+          { label: "Denotatie = letterlijke woordenboekbetekenis", kw: ["denotatie", "letterlijk", "woordenboek", "neutraal"] },
+          { label: "Connotatie = gevoelswaarde / bijklank (pos/neg)", kw: ["connotatie", "gevoel", "bijklank", "positief", "negatief"] },
+          { label: "Concreet voorbeeld (bv. slank/mager, zuinig/gierig)", kw: ["slank", "mager", "zuinig", "gierig", "arrogant", "zelfverzekerd", "voorbeeld", "bv"] }
+        ],
+        model: "Denotatie is de letterlijke woordenboekbetekenis van een woord. Connotatie is de positieve, neutrale of negatieve gevoelswaarde (bijklank) die een woord oproept. Voorbeeld: 'slank' (positieve connotatie) vs. 'mager' (negatieve connotatie)."
+      },
+      {
+        id: "open14", mod: 5, deel: 1, type: "open",
+        q: "Je moet voor geschiedenis de Romaanse en Gotische bouwstijl vergelijken op 5 vaste criteria. Welke graphic organizer kies je en waarom?",
+        concepts: [
+          { label: "Tabelschema", kw: ["tabel", "tabelschema"] },
+          { label: "Motivering: overzichtelijk vergelijken op vaste criteria", kw: ["vergelijk", "criteria", "overzicht", "naast elkaar"] }
+        ],
+        model: "Ik kies een tabelschema, omdat je daarmee twee of meer onderwerpen heel overzichtelijk naast elkaar kunt vergelijken op vaste criteria."
+      },
+      {
+        id: "open15", mod: 3, deel: 1, type: "open",
+        q: "Lees deze korte tekst: 'Steeds meer jongeren slapen te weinig. Dat komt vooral door laat schermgebruik. Daardoor daalt hun concentratie op school. Een mogelijke oplossing is een gsm-verbod in de slaapkamer.' Welke vaste tekststructuur herken je en waarom?",
+        concepts: [
+          { label: "Probleemstructuur", kw: ["probleem", "probleemstructuur"] },
+          { label: "Deelvragen: probleem, oorzaak, gevolg, oplossing", kw: ["oorzaak", "gevolg", "oplossing"] }
+        ],
+        model: "Dit is een probleemstructuur: eerst wordt het probleem benoemd (te weinig slaap), daarna de oorzaak (schermgebruik), het gevolg (lagere concentratie) en ten slotte een mogelijke oplossing (gsm-verbod)."
+      },
+      {
+        id: "open16", mod: 2, deel: 1, type: "open",
+        q: "Noem de 3 hoofdtaken van een filmproductiehuis (o.l.v. de producent) en leg uit waarom er vandaag vaker meerdere logo's voor een film verschijnen.",
+        concepts: [
+          { label: "Financiën, Organisatie, Promotie/marketing", kw: ["financi", "geld", "organisat", "promotie", "marketing", "verspreid"] },
+          { label: "Meerdere logo's door hoge kosten / samenwerking", kw: ["kosten", "duur", "samenwerk", "budget"] }
+        ],
+        model: "De 3 hoofdtaken zijn: 1. Financiën, 2. Organisatie, 3. Promotie/marketing/verspreiding. Vandaag zie je vaak meerdere logo's voor een film omdat films maken enorm duur is geworden en productiehuizen daarom samenwerken om de kosten te delen."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & STORAGE
+    // =========================================================================
+    let studiedModules = new Set();
+    let examState = {}; // { qId: { answered: bool, correct: bool, score: num, max: num, userVal: any } }
+    let revealAll = false;
+    let wrongOnly = false;
+    let currentOrder = EXAM_QUESTIONS.map((_, i) => i);
+
+    try {
+      const savedStudied = JSON.parse(localStorage.getItem('nl5_studied') || '[]');
+      studiedModules = new Set(savedStudied);
+    } catch (e) {}
+
+    function saveStudied() {
+      try { localStorage.setItem('nl5_studied', JSON.stringify([...studiedModules])); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. TABBLAD NAVIGATIE & GLOBALE VOORTGANG
+    // =========================================================================
+    function switchTab(tab) {
+      ['summary', 'exam', 'coach'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('nav-' + t);
+        btn.classList.toggle('tab-btn-active', t === tab);
+        btn.classList.toggle('tab-btn-inactive', t !== tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlobalProgress() {
+      const modCount = studiedModules.size;
+      let totalScore = 0, totalMax = 0, answeredCount = 0;
+      EXAM_QUESTIONS.forEach(q => {
+        const st = examState[q.id];
+        if (st && st.answered) {
+          answeredCount++;
+          totalScore += st.score;
+          totalMax += st.max;
+        }
+      });
+      const examPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+      const combinedPct = Math.round(((modCount / MODULES.length) * 50) + ((answeredCount / EXAM_QUESTIONS.length) * 50));
+
+      document.getElementById('globalProgressBar').style.width = combinedPct + '%';
+      document.getElementById('globalProgressText').textContent = `${modCount}/14 modules • ${examPct}% toets`;
+      document.getElementById('studiedCounter').textContent = `${modCount} / 14`;
+
+      document.getElementById('scoreAnswered').textContent = `${answeredCount} / ${EXAM_QUESTIONS.length}`;
+      document.getElementById('scorePoints').textContent = `${Number(totalScore.toFixed(1))} / ${totalMax}`;
+      document.getElementById('scorePercent').textContent = `${examPct}%`;
+    }
+
+    // =========================================================================
+    // 5. TABBLAD 1: MEGA SAMENVATTING RENDEREN & ZOEKEN
+    // =========================================================================
+    function renderSummary() {
+      const toc = document.getElementById('tocList');
+      const container = document.getElementById('summaryContent');
+
+      let tocHtml = `<div class="text-[11px] font-bold text-slate-400 uppercase px-2 pt-1 pb-1">Deel 1 (Modules 1–9)</div>`;
+      MODULES.forEach(m => {
+        if (m.id === 10) tocHtml += `<div class="text-[11px] font-bold text-slate-400 uppercase px-2 pt-3 pb-1">Deel 2 (Modules 10–14)</div>`;
+        const isDone = studiedModules.has(m.id);
+        tocHtml += `
+          <a href="#mod-${m.id}" id="toc-item-${m.id}" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-blue-50 text-slate-700 hover:text-brand-900 transition">
+            <span class="truncate ${isDone ? 'line-through text-slate-400' : 'font-medium'}">${m.short}</span>
+            <span class="w-4 h-4 flex items-center justify-center rounded-full text-[10px] ${isDone ? 'bg-emerald-100 text-emerald-700 font-bold' : 'bg-slate-100 text-slate-400'}">${isDone ? '✓' : ''}</span>
+          </a>`;
+      });
+      toc.innerHTML = tocHtml;
+
+      const cardsHtml = MODULES.map(m => {
+        const isDone = studiedModules.has(m.id);
+        return `
+          <article id="mod-${m.id}" data-mod-id="${m.id}" class="module-card bg-white rounded-2xl border ${isDone ? 'border-emerald-200' : 'border-slate-200'} shadow-sm overflow-hidden transition">
+            <div class="px-5 py-4 bg-gradient-to-r ${m.deel === 1 ? 'from-slate-50 to-blue-50/40' : 'from-slate-50 to-indigo-50/50'} border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full ${m.deel === 1 ? 'bg-brand-900 text-white' : 'bg-brand-600 text-white'}">Deel ${m.deel}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${m.title}</h3>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border ${isDone ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-white border-slate-200 text-slate-600'} text-xs font-semibold hover:border-brand-400 transition">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleStudied(${m.id})" class="w-4 h-4 accent-emerald-600 rounded" />
+                <span>Gestudeerd</span>
+              </label>
+            </div>
+            <div class="p-5 module-body">${m.html}</div>
+          </article>
+        `;
+      }).join('');
+
+      // Behoud #noSummaryMatch en voeg cards toe
+      const noMatch = document.getElementById('noSummaryMatch');
+      container.innerHTML = '';
+      container.appendChild(noMatch);
+      container.insertAdjacentHTML('beforeend', cardsHtml);
+      updateGlobalProgress();
+    }
+
+    function toggleStudied(id) {
+      if (studiedModules.has(id)) studiedModules.delete(id);
+      else studiedModules.add(id);
+      saveStudied();
+      renderSummary();
+      filterSummary();
+    }
+
+    function filterSummary() {
+      const q = document.getElementById('summarySearch').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+      let visibleCount = 0;
+      MODULES.forEach(m => {
+        const el = document.getElementById('mod-' + m.id);
+        const tocEl = document.getElementById('toc-item-' + m.id);
+        const text = (m.title + ' ' + el.innerText).toLowerCase();
+        const match = !q || text.includes(q);
+        el.classList.toggle('hidden', !match);
+        if (tocEl) tocEl.classList.toggle('opacity-40', !match);
+        if (match) visibleCount++;
+      });
+      document.getElementById('noSummaryMatch').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function clearSummarySearch() {
+      document.getElementById('summarySearch').value = '';
+      filterSummary();
+    }
+
+    // =========================================================================
+    // 6. TABBLAD 2: ENORME EXAMETOETS LOGICA & AI-BEOORDELAAR
+    // =========================================================================
+    function getFilteredQuestions() {
+      const modF = document.getElementById('filterModule').value;
+      const typeF = document.getElementById('filterType').value;
+      return currentOrder.map(i => EXAM_QUESTIONS[i]).filter(q => {
+        if (modF === 'deel1' && q.deel !== 1) return false;
+        if (modF === 'deel2' && q.deel !== 2) return false;
+        if (modF !== 'all' && modF !== 'deel1' && modF !== 'deel2' && String(q.mod) !== modF) return false;
+        if (typeF !== 'all' && q.type !== typeF) return false;
+        if (wrongOnly) {
+          const st = examState[q.id];
+          if (!st || !st.answered || st.correct) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderExam() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('examContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Geen vragen gevonden voor deze filter. ${wrongOnly ? 'Je hebt momenteel geen fout beantwoorde vragen!' : ''}</div>`;
+        return;
+      }
+
+      const typeLabels = {
+        mc: { name: "Meerkeuze", cls: "bg-blue-50 text-brand-800 border-blue-200" },
+        tf: { name: "Waar / Niet waar", cls: "bg-indigo-50 text-indigo-800 border-indigo-200" },
+        fill: { name: "Invul- & Spellingvraag", cls: "bg-amber-50 text-amber-800 border-amber-200" },
+        match: { name: "Koppelblok", cls: "bg-purple-50 text-purple-800 border-purple-200" },
+        open: { name: "Open vraag (AI-beoordeling)", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" }
+      };
+
+      container.innerHTML = list.map((q, idx) => {
+        const st = examState[q.id] || {};
+        const badge = typeLabels[q.type];
+        let bodyHtml = '';
+
+        if (q.type === 'mc') {
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `<div class="grid sm:grid-cols-2 gap-2.5 mt-3">` + q.opts.map((opt, oi) => {
+            let btnCls = 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800';
+            if (st.answered || revealAll) {
+              if (oi === q.ans) btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+              else if (st.userVal === oi && oi !== q.ans) btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
+            }
+            return `
+              <button onclick="answerMC('${q.id}', ${oi})" class="text-left p-3 rounded-xl border ${btnCls} text-sm transition flex items-start gap-2.5">
+                <span class="w-6 h-6 shrink-0 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>`;
+          }).join('') + `</div>`;
+        }
+        else if (q.type === 'tf') {
+          bodyHtml = `<div class="flex gap-3 mt-3">` + [true, false].map(val => {
+            let btnCls = 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800';
+            if (st.answered || revealAll) {
+              if (val === q.ans) btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+              else if (st.userVal === val && val !== q.ans) btnCls = 'bg-rose-50 border-rose-400 text-rose-900';
+            }
+            return `<button onclick="answerTF('${q.id}', ${val})" class="flex-1 py-2.5 px-4 rounded-xl border ${btnCls} text-sm font-semibold transition">${val ? '✓ Waar' : '✕ Niet waar'}</button>`;
+          }).join('') + `</div>`;
+        }
+        else if (q.type === 'fill') {
+          const val = st.userVal || '';
+          bodyHtml = `
+            <div class="flex flex-col sm:flex-row gap-2.5 mt-3">
+              <input id="input-${q.id}" type="text" value="${val.replace(/"/g, '&quot;')}"
+                onkeydown="if(event.key==='Enter') checkFill('${q.id}')"
+                placeholder="Typ je antwoord..."
+                class="flex-1 px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white" />
+              <button onclick="checkFill('${q.id}')" class="px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-xl transition">Controleer</button>
+            </div>`;
+        }
+        else if (q.type === 'match') {
+          const shuffledRights = [...q.pairs.map(p => p.right)].sort();
+          const savedSel = st.userVal || {};
+          bodyHtml = `<div class="space-y-2.5 mt-3">` + q.pairs.map((p, pi) => {
+            const selVal = savedSel[pi] || '';
+            let rowBorder = 'border-slate-200 bg-slate-50/70';
+            if (st.answered) {
+              rowBorder = selVal === p.right ? 'border-emerald-300 bg-emerald-50/60' : 'border-rose-300 bg-rose-50/60';
+            }
+            return `
+              <div class="grid sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl border ${rowBorder}">
+                <div class="sm:col-span-4 font-bold text-sm text-brand-900">${p.left}</div>
+                <div class="sm:col-span-8">
+                  <select id="match-${q.id}-${pi}" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    <option value="">— Kies juiste omschrijving —</option>
+                    ${shuffledRights.map(r => `<option value="${r.replace(/"/g, '&quot;')}" ${selVal === r ? 'selected' : ''}>${r}</option>`).join('')}
+                  </select>
+                  ${revealAll ? `<div class="text-[11px] text-emerald-700 font-semibold mt-1">✓ ${p.right}</div>` : ''}
+                </div>
+              </div>`;
+          }).join('') + `</div>
+            <button onclick="checkMatch('${q.id}')" class="mt-3 px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold rounded-xl transition">Controleer koppelblok</button>`;
+        }
+        else if (q.type === 'open') {
+          const val = st.userVal || '';
+          bodyHtml = `
+            <div class="mt-3 space-y-2.5">
+              <textarea id="open-${q.id}" rows="3" placeholder="Schrijf je antwoord in eigen woorden..."
+                class="w-full p-3.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">${val}</textarea>
+              <button onclick="gradeOpenAI('${q.id}')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center gap-2">
+                <span>🤖</span><span>Beoordeel met Gratis AI</span>
+              </button>
+            </div>`;
+        }
+
+        // Feedback blok
+        let feedbackHtml = '';
+        if (st.answered || revealAll) {
+          if (q.type === 'open') {
+            const hits = st.hits || [];
+            const misses = st.misses || [];
+            feedbackHtml = `
+              <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                ${st.answered ? `
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-slate-900">AI-Beoordeling</span>
+                    <span class="px-2.5 py-1 rounded-full font-extrabold ${st.score >= 1.5 ? 'bg-emerald-100 text-emerald-800' : st.score >= 1 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">${st.score} / 2</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${hits.map(h => `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">✓ ${h}</span>`).join('')}
+                    ${misses.map(m => `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">○ Mist nog: ${m}</span>`).join('')}
+                  </div>
+                ` : ''}
+                <div class="p-3 bg-white border border-blue-100 rounded-lg text-slate-700">
+                  <strong class="text-brand-900">Modelantwoord:</strong> ${q.model}
+                </div>
+              </div>`;
+          } else if (q.type === 'match') {
+            if (st.answered) {
+              feedbackHtml = `<div class="mt-3 p-3 rounded-xl text-xs font-semibold ${st.correct ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">Score koppelblok: ${st.score} / ${st.max} juist. ${!st.correct ? 'Bekijk de rood gemarkeerde rijen en probeer opnieuw!' : 'Uitstekend!'}</div>`;
+            }
+          } else {
+            const isOk = st.correct;
+            feedbackHtml = `
+              <div class="mt-3 p-3.5 rounded-xl text-xs border ${st.answered ? (isOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900') : 'bg-blue-50 border-blue-200 text-brand-900'}">
+                ${st.answered ? `<span class="font-bold mr-1">${isOk ? '✓ Juist!' : '✕ Niet juist.'}</span>` : `<span class="font-bold mr-1">Antwoord:</span>`}
+                ${q.type === 'fill' ? `<strong>${q.ans[0]}</strong> — ` : ''}
+                ${q.exp}
+              </div>`;
+          }
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-400">#${idx + 1}</span>
+                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full border ${badge.cls}">${badge.name}</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600">Module ${q.mod}</span>
+              </div>
+              ${st.answered ? `<span class="text-xs font-bold ${st.correct ? 'text-emerald-600' : 'text-rose-600'}">${st.correct ? '✓ Correct' : '✕ Herzien'}</span>` : ''}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.q}</p>
+            ${bodyHtml}
+            ${feedbackHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function answerMC(id, optIdx) {
+      const q = EXAM_QUESTIONS.find(x => x.id === id);
+      const ok = optIdx === q.ans;
+      examState[id] = { answered: true, correct: ok, score: ok ? 1 : 0, max: 1, userVal: optIdx };
+      renderExam(); updateGlobalProgress();
+    }
+
+    function answerTF(id, val) {
+      const q = EXAM_QUESTIONS.find(x => x.id === id);
+      const ok = val === q.ans;
+      examState[id] = { answered: true, correct: ok, score: ok ? 1 : 0, max: 1, userVal: val };
+      renderExam(); updateGlobalProgress();
+    }
+
+    function checkFill(id) {
+      const q = EXAM_QUESTIONS.find(x => x.id === id);
+      const raw = (document.getElementById('input-' + id).value || '').trim();
+      const norm = raw.toLowerCase().replace(/\s+/g, ' ');
+      const ok = q.ans.some(a => a.toLowerCase() === norm);
+      examState[id] = { answered: true, correct: ok, score: ok ? 1 : 0, max: 1, userVal: raw };
+      renderExam(); updateGlobalProgress();
+    }
+
+    function checkMatch(id) {
+      const q = EXAM_QUESTIONS.find(x => x.id === id);
+      let score = 0;
+      const sel = {};
+      q.pairs.forEach((p, pi) => {
+        const val = document.getElementById(`match-${id}-${pi}`).value;
+        sel[pi] = val;
+        if (val === p.right) score++;
+      });
+      examState[id] = { answered: true, correct: score === q.pairs.length, score, max: q.pairs.length, userVal: sel };
+      renderExam(); updateGlobalProgress();
+    }
+
+    // Fuzzy helper (Levenshtein) voor AI-beoordelaar & Coach
+    function levenshtein(a, b) {
+      if (a.length === 0) return b.length;
+      if (b.length === 0) return a.length;
+      const m = [];
+      for (let i = 0; i <= b.length; i++) m[i] = [i];
+      for (let j = 0; j <= a.length; j++) m[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          m[i][j] = b.charAt(i - 1) === a.charAt(j - 1)
+            ? m[i - 1][j - 1]
+            : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[b.length][a.length];
+    }
+
+    function fuzzyContains(text, keyword) {
+      const t = text.toLowerCase();
+      const k = keyword.toLowerCase();
+      if (t.includes(k)) return true;
+      const words = t.split(/[^a-zà-ÿ0-9-]+/).filter(w => w.length > 3);
+      return words.some(w => Math.abs(w.length - k.length) <= 2 && levenshtein(w, k) <= (k.length >= 6 ? 2 : 1));
+    }
+
+    function gradeOpenAI(id) {
+      const q = EXAM_QUESTIONS.find(x => x.id === id);
+      const raw = (document.getElementById('open-' + id).value || '').trim();
+      const hits = [], misses = [];
+      q.concepts.forEach(c => {
+        const matched = c.kw.some(k => fuzzyContains(raw, k));
+        if (matched) hits.push(c.label);
+        else misses.push(c.label);
+      });
+      const ratio = q.concepts.length > 0 ? hits.length / q.concepts.length : 0;
+      let score = 0;
+      if (ratio >= 0.85) score = 2;
+      else if (ratio >= 0.6) score = 1.5;
+      else if (ratio >= 0.35) score = 1;
+      else if (ratio > 0) score = 0.5;
+      examState[id] = { answered: true, correct: score >= 1.5, score, max: 2, userVal: raw, hits, misses };
+      renderExam(); updateGlobalProgress();
+    }
+
+    function toggleRevealAll() {
+      revealAll = !revealAll;
+      document.getElementById('btnRevealAll').textContent = revealAll ? '🙈 Verberg antwoorden' : '👁️ Toon alle antwoorden';
+      renderExam();
+    }
+
+    function toggleWrongOnly() {
+      wrongOnly = !wrongOnly;
+      const btn = document.getElementById('btnWrongOnly');
+      btn.classList.toggle('bg-amber-500', wrongOnly);
+      btn.classList.toggle('text-white', wrongOnly);
+      renderExam();
+    }
+
+    function shuffleExam() {
+      for (let i = currentOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentOrder[i], currentOrder[j]] = [currentOrder[j], currentOrder[i]];
+      }
+      renderExam();
+    }
+
+    function resetExam() {
+      examState = {};
+      wrongOnly = false;
+      revealAll = false;
+      document.getElementById('btnRevealAll').textContent = '👁️ Toon alle antwoorden';
+      document.getElementById('btnWrongOnly').classList.remove('bg-amber-500', 'text-white');
+      renderExam(); updateGlobalProgress();
+    }
+
+    // =========================================================================
+    // 7. TABBLAD 3: GRATIS AI STUDIECOACH (100% CLIENT-SIDE NLP-MOTOR)
+    // =========================================================================
+    const COACH_KB = [
+      { id: "kortverhaal", title: "Kortverhaal & bouwstenen", kw: ["kortverhaal", "bouwstenen", "fictie", "protagonist", "in medias res", "pointe", "intrige"], ans: "Een <strong>kortverhaal</strong> heeft een beperkte omvang, één intrige (geen nevenintriges), één hoofdpersonage (protagonist) in een beslissende fase, beperkt aantal nevenpersonages, begint vaak <em>in medias res</em> en heeft vaak een open einde of pointe.", tip: "Ken de 7 W's/bouwstenen: Wie, Wat, Waarover (thema), Wanneer (verteltijd vs. vertelde tijd), Waar, Hoe, Waarom." },
+      { id: "lescale", title: "Kortfilm L'Escale", kw: ["escale", "tankstation", "murphy", "pen", "pieter de cnudde", "recensie"], ans: "<strong>L'Escale</strong> (Pieter De Cnudde) speelt zich af aan een tankstation met 4 personages. De <strong>wet van Murphy</strong> regeert en de <strong>pen</strong> is het centrale motief ('De pen is machtiger dan het zwaard').", tip: "Recensie-opbouw: alinea 1 samenvatting, alinea 2 thema/betekenis, alinea 3 beoordeling." },
+      { id: "beeldgroottes", title: "5 Beeldgroottes", kw: ["beeldgrootte", "distant shot", "long shot", "medium shot", "close-up", "big close-up"], ans: "De 5 beeldgroottes van ver naar dichtbij: <strong>1. Distant shot</strong> (decor van heel ver), <strong>2. Long shot</strong> (omgeving + herkenbare personen), <strong>3. Medium shot</strong> (personage tot knie/middel), <strong>4. Close-up</strong> (gelaat/voorwerp → emotie), <strong>5. Big close-up</strong> (detail, bv. ogen).", tip: "Close-up wordt op examens bijna altijd gekoppeld aan emotie en empathie!" },
+      { id: "opnamehoeken", title: "3 Opnamehoeken", kw: ["opnamehoek", "kikvors", "vogelperspectief", "normaal perspectief", "camerastandpunt"], ans: "<strong>Kikvorsperspectief:</strong> camera laag → onderwerp lijkt groot/machtig. <strong>Normaal perspectief:</strong> ooghoogte → neutraal. <strong>Vogelperspectief:</strong> camera hoog → onderwerp lijkt klein/kwetsbaar.", tip: "Denk aan een kikker (kijkt omhoog) en een vogel (kijkt omlaag)." },
+      { id: "vertigoshot", title: "Vertigoshot & Camerabewegingen", kw: ["vertigo", "dollyzoom", "travel", "zoom", "camerabeweging", "hitchcock"], ans: "<strong>Travel</strong> = echte fysieke cameraverplaatsing. <strong>Zoom</strong> = optische beweging van de lens. <strong>Vertigoshot / Dollyzoom</strong> (Hitchcock): de dolly rijdt achteruit terwijl de lens even snel inzoomt → duizelingwekkend effect waarbij het object even groot blijft.", tip: "Noem bij de uitleg altijd beide bewegingen: achteruit rijden + tegelijk inzoomen." },
+      { id: "productiehuizen", title: "Productiehuizen & logo's", kw: ["productiehuis", "producent", "mgm", "warner", "universal", "logo", "kijkwijzer"], ans: "3 taken van het productiehuis: <strong>Financiën, Organisatie, Promotie</strong>. Vroeger verklapten logo's sterk het genre: MGM (glamour/spektakel), Warner Bros (sociaal drama/misdaad), Universal (duistere horror). Nu zie je vaak meerdere logo's door de hoge kosten (samenwerking).", tip: "Vergeet de Kijkwijzer-pictogrammen (AL, 6, 9, 12, 16) en antipiraterij niet." },
+      { id: "credits", title: "Opening credits & openingsscènes", kw: ["credits", "generiek", "saul bass", "friz freleng", "cold open", "openingsscene", "forrest gump", "shrek"], ans: "Opening credits bestaan omdat film een <strong>groepsproduct</strong> is. 5 soorten: Title card, Title sequence (Saul Bass, Friz Freleng), Credits sequence, Cold open (scène vóór titels), Geen credits (Avatar). 5 openingsscènes: Personage (Shrek), Situatie (Boy in the Striped Pyjamas), Thema (Forrest Gump), Actie (MI II), Combinatie (Perfume).", tip: "Koppel Saul Bass aan Vertigo en Friz Freleng aan The Pink Panther." },
+      { id: "tekststructuren", title: "6 Vaste tekststructuren", kw: ["tekststructuur", "probleemstructuur", "evaluatiestructuur", "onderzoeksstructuur", "ontwikkelingsstructuur", "handelingsstructuur", "maatregelstructuur", "signaalwoord"], ans: "De 6 vaste structuren zijn: <strong>Probleem-</strong> (oorzaak/gevolg/oplossing), <strong>Evaluatie-</strong> (criteria/voor- en nadelen), <strong>Onderzoeks-</strong> (hypothese/methode/resultaat), <strong>Ontwikkelings-</strong> (vroeger/nu/toekomst), <strong>Handelings-</strong> (stappenplan) en <strong>Maatregelstructuur</strong> (ingreep/effecten).", tip: "Let op gemengde structuren in langere examenteksten!" },
+      { id: "spellingsprincipes", title: "3 Spellingsprincipes (Taalunie 1980)", kw: ["spellingsprincipe", "taalunie", "standaarduitspraak", "morfologie", "gelijkvormigheid", "analogie", "etymologie"], ans: "1. <strong>Standaarduitspraak:</strong> spellen zoals standaardtaal, niet dialect (<em>ballon</em>).<br/>2. <strong>Morfologie:</strong> (a) <em>gelijkvormigheid</em> (<em>paard</em> door <em>paarden</em>) en (b) <em>analogie</em> (<em>hij wordt</em> zoals <em>hij loopt</em>).<br/>3. <strong>Etymologie:</strong> herkomst/oudere spelling (<em>ij/ei, au/ou, thuis, hockey</em>).", tip: "De Nederlandse Taalunie legt de officiële spelling vast sinds 1980." },
+      { id: "hoofdletters", title: "10 Kapstokwoorden voor hoofdletters", kw: ["kapstok", "hoofdletter", "renaissance", "barok", "bordeaux", "picasso", "guldensporenslag", "tarantino"], ans: "Gebruik de analogiestrategie: <em>de renaissance → de barok</em> (klein), <em>freudiaans → kafkaësk</em> (klein), <em>champagne → bordeaux</em> (klein), <em>islamitisch → boeddhistisch</em> (klein), <em>nieuwjaarsduik → moederdagcadeau</em> (klein), <em>een Picasso → een Lagerfeld</em> (hoofdletter), <em>Tweede Wereldoorlog → Guldensporenslag</em> (hoofdletter), <em>Pasen → Suikerfeest</em> (hoofdletter), <em>West-Vlaams → Oost-Europees</em> (beide hoofdletter), <em>Tarantinofilm → Armanipak</em> (hoofdletter, aaneen).", tip: "Twijfel je? Zoek het bijbehorende kapstokwoord!" },
+      { id: "organizers", title: "4 Graphic organizers & Cornell", kw: ["graphic organizer", "feitenketting", "waaierschema", "tabelschema", "flowchart", "stroomschema", "cornell"], ans: "1. <strong>Feitenketting:</strong> chronologie/tijdlijn. 2. <strong>Waaierschema:</strong> hoofdonderwerp + subcategorieën. 3. <strong>Tabelschema:</strong> vergelijken op vaste criteria. 4. <strong>Flowchart/stroomschema:</strong> proces met ja/nee-stappen (overzichtelijker dan lopende tekst).", tip: "Cornellmethode = 4 vakken (titel, kernwoorden, notities, samenvatting)." },
+      { id: "communicatie", title: "Communicatieschema & 4 eisen", kw: ["communicatie", "zender", "ontvanger", "kanaal", "4 eisen", "taaladvies", "ten slotte"], ans: "<strong>Schema:</strong> Zender → Boodschap (Code + Kanaal/Medium) → Ontvanger (+ Doel & Terugkoppeling).<br/><strong>4 Eisen:</strong> Begrijpelijk, Aantrekkelijk, Gepast, Correct.", tip: "Let op: 13.30 uur (niet 13h30), gebiedende wijs 'vermeld' (geen -t), 'ten slotte' (einde) vs. 'tenslotte' (immers)." },
+      { id: "huydecoper", title: "Balthasar Huydecoper, Jan Stroop & 3 T's", kw: ["huydecoper", "stroop", "coppen", "drie-eenheid", "man over woord", "sociolinguistiek", "utrecht"], ans: "<strong>Balthasar Huydecoper (18e eeuw)</strong> was een normatieve Nederlandse taalkundige die strenge regels (<em>groter dan</em>) baseerde op 17e-eeuwse teksten (Vondel) uit angst voor taalverloedering. <strong>Jan Stroop</strong> stelt dat we al 300 jaar met die kunstmatige regel worstelen en dat hij verdwijnt zodra niemand er nog om geeft. <strong>Peter-Arno Coppen (3 T's):</strong> Taalnorm, Taalwerkelijkheid, Taalgevoel.", tip: "Man over woord is een infotainmentprogramma met een gekleurde, spottende houding t.o.v. Huydecoper." },
+      { id: "contaminatie", title: "Contaminatie vs. Porte-manteauwoord", kw: ["contaminatie", "porte-manteau", "blend", "kofferwoord", "optelefoneren", "brunch", "conculega"], ans: "<strong>Contaminatie</strong> = onbewuste taalfout door vermenging (bv. <em>optelefoneren, kost duur, zich verexcuseren</em>).<br/><strong>Porte-manteauwoord (blend)</strong> = bewuste, creatieve versmelting (bv. <em>brunch, conculega, glamping, infotainment</em>).", tip: "Onthoud: contaminatie = fout, porte-manteau = creatief." },
+      { id: "maerlant", title: "Jacob van Maerlant & Der Naturen Bloeme", kw: ["maerlant", "canon", "naturen bloeme", "didactisch", "non-fictie", "cantimpre", "albertus magnus"], ans: "<strong>Jacob van Maerlant (13e eeuw)</strong> is de grondlegger van de <strong>didactische literatuur</strong> én voorloper van de <strong>literaire non-fictie</strong>. Hoofddoel: informeren (<em>nutscap ende waer</em>) voor de rijke burgerij. <em>Der Naturen Bloeme</em> is een natuurencyclopedie op gepaard rijm (bewerking van Thomas van Cantimpré, niet Albertus Magnus).", tip: "Overgeleverd in 11 handschriften; kopiisten schreven trefwoorden in de rand." },
+      { id: "argumenteren", title: "Argumenteren, Lingua franca & Connotatie", kw: ["argument", "standpunt", "feit", "mening", "lingua franca", "connotatie", "denotatie", "gevoelswaarde"], ans: "Een <strong>standpunt</strong> is subjectief (want/dus-proef) en wordt onderbouwd met argumenten (feitelijk, autoriteit, ervaring, moreel, emotioneel, nut/gevolg, vergelijking). <strong>Lingua franca</strong> = internationale voertaal (nu Engels). <strong>Denotatie</strong> = letterlijk; <strong>Connotatie</strong> = gevoelswaarde (bv. <em>slank/mager</em>).", tip: "Onderscheid steeds feit (controleerbaar) van mening (subjectief)." },
+      { id: "humaninterest", title: "Human interest, Hard vs. Zacht nieuws", kw: ["human interest", "hard nieuws", "zacht nieuws", "reportage", "invalshoek"], ans: "<strong>Hard nieuws:</strong> urgent, zakelijk, politiek/rampen. <strong>Zacht nieuws:</strong> minder dringend, verhalend, lifestyle. <strong>Humaninterestjournalistiek</strong> focust op de menselijke kant en persoonlijke getuigenissen om empathie op te wekken en grote thema's tastbaar te maken.", tip: "Beeldtaal (close-up, belichting) versterkt de invalshoek in tv-reportages." },
+      { id: "epiek", title: "Karelroman vs. Arthurroman", kw: ["karelroman", "arthurroman", "voorhoofs", "hoofs", "alfaman", "middeleeuwen", "ridder"], ans: "<strong>Karelroman (voorhoofs):</strong> Karel de Grote, rauw/realistisch, feodale trouw, vrouw ondergeschikt/object (vgl. alfaman).<br/><strong>Arthurroman (hoofs):</strong> Koning Arthur, magisch/sprookjesachtig, queeste & hoofse liefde, vrouw vereerd.", tip: "Karel ende Elegast = Karelroman; Walewein = Arthurroman." },
+      { id: "elegast", title: "Karel ende Elegast", kw: ["elegast", "eggeric", "adelbrecht", "bloedneus", "ploegijzer", "godsoordeel"], ans: "Een engel beveelt Karel te stelen. Als <strong>Adelbrecht</strong> ontmoet hij de verbannen <strong>Elegast</strong> (zwarte ridder), die weigert bij de koning te stelen (feodale trouw). Bij schoonbroer <strong>Eggeric</strong> vangt Elegast het bloed op wanneer Eggeric zijn naamloze vrouw (Karels zus) een bloedneus slaat na ruzie over een moordcomplot. Via dat bewijs en een tweegevecht (godsoordeel) wordt Eggeric gestraft.", tip: "De naamloze zus die geslagen wordt, bewijst het voorhoofse vrouwbeeld." },
+      { id: "walewein", title: "Walewein & Cirkelstructuur", kw: ["walewein", "schaakbord", "wonder", "amoraen", "assentijn", "ysabele", "roges", "cirkelstructuur", "gringolet"], ans: "<strong>Kettingqueeste (A-B-C-B-A):</strong> Arthur (zwevend schaakbord) → Koning Wonder (wil Zwaard met Twee Ringen) → Koning Amoraen (wil prinses Ysabele) → Koning Assentijn (Walewein bevrijdt Ysabele met hulp van sprekende <strong>vos Roges</strong>) → terug via Wonder (Amoraen is dood) → terug naar Arthur met schaakbord en Ysabele.", tip: "Teken in gedachten altijd de cirkel A-B-C-B-A!" },
+      { id: "woordenschat", title: "Woordenschatevolutie & Leenwoorden", kw: ["neologisme", "leenvertaling", "bastaardwoord", "vreemd woord", "inhoudswoord", "engels", "ontlening"], ans: "<strong>5 redenen voor Engels:</strong> nieuw begrip, bondigheid, prestige/hip, eufemisme, invloed media/cultuur. <strong>Directe ontlening:</strong> <em>computer</em> vs. <strong>leenvertaling:</strong> <em>wolkenkrabber</em>. <strong>Vreemd woord:</strong> onveranderd (<em>cowboy, chauffeur</em>) vs. <strong>Bastaardwoord:</strong> aangepast (<em>telefoon, kathedraal</em>).", tip: "Inhoudswoorden = open woordklassen; functiewoorden = gesloten." },
+      { id: "mythologie", title: "Griekse mythologie-uitdrukkingen", kw: ["mythologie", "achilleshiel", "pandora", "troje", "sisyfus", "tantalus", "damocles", "odyssee", "ariadne", "scylla", "augiasstal", "argusogen"], ans: "Enkele topuitdrukkingen: <strong>Paard van Troje</strong> = bedrieglijk geschenk dat ondergang brengt; <strong>Sisyfusarbeid</strong> = zwaar, zinloos werk zonder einde; <strong>Achilleshiel</strong> = zwakke plek; <strong>Tantaluskwelling</strong> = iets begeerlijks vlakbij maar onbereikbaar; <strong>Zwaard van Damocles</strong> = voortdurend dreigend gevaar; <strong>Doos van Pandora</strong> = bron van alle ellende.", tip: "Oefen alle 18 uitdrukkingen via Koppelblok 3 in de Exametoets!" }
+    ];
+
+    const COMPARISONS = [
+      { keys: ["karelroman", "arthurroman"], html: "<strong>Vergelijking: Karelroman (voorhoofs) vs. Arthurroman (hoofs)</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Koning:</strong> Karel de Grote (historisch) vs. Koning Arthur (legendarisch)</li><li><strong>Sfeer:</strong> rauw, realistisch vs. sprookjesachtig, magisch</li><li><strong>Thema:</strong> feodale trouw &amp; strijd vs. queeste &amp; hoofse liefde</li><li><strong>Rol van de vrouw:</strong> ondergeschikt/naamloos object vs. vereerd &amp; hooggeplaatst</li></ul>" },
+      { keys: ["normatief", "descriptief"], html: "<strong>Vergelijking: Normatieve vs. Descriptieve taalkunde</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Normatief:</strong> schrijft streng voor hoe taal hoort te zijn (goed/fout, bv. Balthasar Huydecoper).</li><li><strong>Descriptief:</strong> beschrijft neutraal hoe mensen taal echt gebruiken (bv. sociolinguïstiek).</li></ul>" },
+      { keys: ["hard", "zacht"], html: "<strong>Vergelijking: Hard nieuws vs. Zacht nieuws</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Hard nieuws:</strong> urgent, actueel, zakelijk, politiek/economie/rampen.</li><li><strong>Zacht nieuws:</strong> minder tijdsgebonden, verhalend, emotie/lifestyle/human interest.</li></ul>" },
+      { keys: ["contaminatie", "porte-manteau"], html: "<strong>Vergelijking: Contaminatie vs. Porte-manteauwoord</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Contaminatie:</strong> onbewuste taalfout (bv. <em>optelefoneren, kost duur</em>).</li><li><strong>Porte-manteauwoord (blend):</strong> bewuste, creatieve versmelting (bv. <em>brunch, conculega, glamping</em>).</li></ul>" },
+      { keys: ["vreemd", "bastaard"], html: "<strong>Vergelijking: Vreemd woord vs. Bastaardwoord</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Vreemd woord:</strong> buitenlandse spelling én uitspraak behouden (<em>chauffeur, interview, cowboy</em>).</li><li><strong>Bastaardwoord:</strong> aangepast aan NL spelling/uitspraak (<em>telefoon, kathedraal, computeren</em>).</li></ul>" },
+      { keys: ["denotatie", "connotatie"], html: "<strong>Vergelijking: Denotatie vs. Connotatie</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Denotatie:</strong> letterlijke woordenboekbetekenis.</li><li><strong>Connotatie:</strong> positieve, neutrale of negatieve gevoelswaarde (bv. <em>slank</em> vs. <em>mager</em>).</li></ul>" },
+      { keys: ["travel", "zoom"], html: "<strong>Vergelijking: Travel vs. Zoom</strong><ul class='list-disc pl-4 mt-1.5 space-y-1'><li><strong>Travel:</strong> de camera verplaatst zich fysiek tijdens het shot.</li><li><strong>Zoom:</strong> optische beweging van de lens zonder dat de camera beweegt.</li></ul>" }
+    ];
+
+    const SPELLING_TRAPS = [
+      { pat: /groter als/i, fix: "<strong>groter dan</strong> (na een vergrotende trap gebruik je altijd 'dan'; 'als' is voor gelijkheid zoals 'even groot als')." },
+      { pat: /hij wilt/i, fix: "<strong>hij wil</strong> (het werkwoord 'willen' krijgt in de 3e persoon enkelvoud nooit een -t!)." },
+      { pat: /hij download(?!t)/i, fix: "<strong>hij downloadt</strong> (Engelse werkwoorden volgen de NL regels: stam 'download' + t)." },
+      { pat: /geupgraded/i, fix: "<strong>geüpgraded</strong> (trema op de u om klinkerbotsing te vermijden, en -d op het einde)." },
+      { pat: /pannenkoek|pannekoek/i, fix: "<strong>pannenkoek</strong> (met tussen-n, want 'pan' heeft uitsluitend meervoud op -en)." },
+      { pat: /groentensoep|groentesoep/i, fix: "<strong>groentesoep</strong> (zonder tussen-n, want 'groente' heeft ook een meervoud op -s: groentes)." },
+      { pat: /u jas|u naam/i, fix: "<strong>uw jas / uw naam</strong> ('uw' is het bezittelijk voornaamwoord voor een zelfstandig naamwoord; 'u' is persoonlijk)." },
+      { pat: /kritische toestand/i, fix: "<strong>kritieke toestand</strong> ('kritiek' = ernstig/gevaarlijk; 'kritisch' = scherp oordelend)." },
+      { pat: /teveel fouten/i, fix: "<strong>te veel fouten</strong> (los als hoeveelheid; 'teveel' aaneen enkel met een lidwoord zoals 'een teveel')." }
+    ];
+
+    let activeQuiz = null; // { q, kw, model }
+
+    function addChatMessage(role, html) {
+      const box = document.getElementById('chatMessages');
+      const isUser = role === 'user';
+      const div = document.createElement('div');
+      div.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+      div.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${isUser ? 'bg-brand-700 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}">
+          ${html}
+        </div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      processChatInput(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      processChatInput(text);
+    }
+
+    function startQuizQuestion() {
+      const openQs = EXAM_QUESTIONS.filter(q => q.type === 'open');
+      const pick = openQs[Math.floor(Math.random() * openQs.length)];
+      activeQuiz = pick;
+      addChatMessage('bot', `
+        <div class="text-xs font-bold uppercase text-brand-700 mb-1">🎯 Overhoormodus</div>
+        <p class="font-semibold text-slate-900 mb-2">${pick.q}</p>
+        <p class="text-xs text-slate-500">Typ je antwoord hieronder — ik beoordeel het meteen! (Typ <em>stop</em> om te stoppen.)</p>
+      `);
+    }
+
+    function processChatInput(text) {
+      addChatMessage('user', text.replace(/</g, '&lt;'));
+      const lower = text.toLowerCase();
+
+      // 1. Lopende overhoormodus afhandelen
+      if (activeQuiz) {
+        if (lower === 'stop' || lower === 'stoppen') {
+          activeQuiz = null;
+          addChatMessage('bot', "Overhoormodus gestopt! Stel gerust een andere vraag.");
+          return;
+        }
+        const hits = [], misses = [];
+        activeQuiz.concepts.forEach(c => {
+          if (c.kw.some(k => fuzzyContains(text, k))) hits.push(c.label);
+          else misses.push(c.label);
+        });
+        const score = Math.round((hits.length / activeQuiz.concepts.length) * 2 * 2) / 2;
+        const model = activeQuiz.model;
+        activeQuiz = null;
+        addChatMessage('bot', `
+          <div class="font-bold text-brand-900 mb-1">Beoordeling: ${score} / 2</div>
+          <div class="flex flex-wrap gap-1 mb-2 text-xs">
+            ${hits.map(h => `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">✓ ${h}</span>`).join('')}
+            ${misses.map(m => `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">○ Mist: ${m}</span>`).join('')}
+          </div>
+          <p class="text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-200 mb-2"><strong>Modelantwoord:</strong> ${model}</p>
+          <button onclick="sendQuickPrompt('Overhoor mij nog eens!')" class="text-xs font-semibold px-3 py-1.5 bg-brand-600 text-white rounded-lg hover:bg-brand-700">Volgende overhoorvraag →</button>
+        `);
+        return;
+      }
+
+      // 2. Overhoormodus starten
+      if (/overhoor|quiz|test mij|stel een vraag/i.test(lower)) {
+        startQuizQuestion();
+        return;
+      }
+
+      // 3. Spelling- & Taalcheckmodus
+      const foundTraps = SPELLING_TRAPS.filter(t => t.pat.test(text));
+      if (foundTraps.length > 0 || /check|verbeter|hoe spel je|is .* juist/i.test(lower)) {
+        if (foundTraps.length > 0) {
+          addChatMessage('bot', `
+            <div class="text-xs font-bold uppercase text-amber-700 mb-1">✍️ Spelling- &amp; Taalcheck</div>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm">${foundTraps.map(t => `<li>${t.fix}</li>`).join('')}</ul>
+          `);
+          return;
+        }
+      }
+
+      // 4. Vergelijkingsmodus
+      if (/verschil|vergelijk|versus|\bvs\b/i.test(lower)) {
+        const comp = COMPARISONS.find(c => c.keys.some(k => lower.includes(k)));
+        if (comp) {
+          addChatMessage('bot', `<div class="text-xs font-bold uppercase text-brand-700 mb-1">⚖️ Vergelijkingsmodus</div>${comp.html}`);
+          return;
+        }
+      }
+
+      // 5. Uitleg- & Samenvattingsmodus (fuzzy scoring op kennisbank)
+      let best = null, bestScore = 0;
+      COACH_KB.forEach(item => {
+        let sc = 0;
+        item.kw.forEach(k => {
+          if (lower.includes(k)) sc += 3;
+          else if (fuzzyContains(lower, k)) sc += 1.5;
+        });
+        if (sc > bestScore) { bestScore = sc; best = item; }
+      });
+
+      if (best && bestScore >= 1.5) {
+        addChatMessage('bot', `
+          <div class="font-bold text-brand-900 mb-1">${best.title}</div>
+          <p class="mb-2">${best.ans}</p>
+          <div class="text-xs bg-blue-50 border border-blue-100 text-brand-900 p-2.5 rounded-lg">💡 <strong>Examentip:</strong> ${best.tip}</div>
+        `);
+        return;
+      }
+
+      // 6. Fallback-hulp met klikbare suggesties
+      addChatMessage('bot', `
+        <p class="mb-2">Ik kon je vraag niet meteen aan één specifiek examenonderwerp koppelen. Kies een van deze populaire onderwerpen of stel je vraag iets specifieker:</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="sendQuickPrompt('Leg de 3 spellingsprincipes uit')" class="text-xs px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-brand-900 rounded-lg font-medium">3 spellingsprincipes</button>
+          <button onclick="sendQuickPrompt('Karelroman vs Arthurroman')" class="text-xs px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-brand-900 rounded-lg font-medium">Karelroman vs. Arthurroman</button>
+          <button onclick="sendQuickPrompt('Vertel over Jacob van Maerlant')" class="text-xs px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-brand-900 rounded-lg font-medium">Jacob van Maerlant</button>
+          <button onclick="sendQuickPrompt('Wat is een vertigoshot?')" class="text-xs px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-brand-900 rounded-lg font-medium">Vertigoshot</button>
+          <button onclick="sendQuickPrompt('Overhoor mij!')" class="text-xs px-2.5 py-1 bg-brand-600 text-white rounded-lg font-medium">🎯 Overhoor mij</button>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 8. INITIALISATIE
+    // =========================================================================
+    window.onload = function () {
+      renderSummary();
+      renderExam();
+      updateGlobalProgress();
+      addChatMessage('bot', `
+        <p class="font-bold text-brand-900 mb-1">Hallo! Ik ben je Gratis AI Studiecoach voor Nederlands 5 ADB.</p>
+        <p class="text-xs sm:text-sm text-slate-600">Ik ken alle 14 modules van Deel 1 en Deel 2. Klik op een startknop hierboven of typ je vraag — ik kan begrippen uitleggen, vergelijken, je spelling checken én je interactief overhoren!</p>
+      `);
+    };
+  </script>
+</body>
+</html>
